@@ -1,5 +1,14 @@
-import { PlaceholderPage } from "@/components/layout/PlaceholderPage";
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { BrowseScreen } from "@/components/browse/BrowseScreen";
 
+export const metadata: Metadata = { title: "Browse · Bestie" };
+
+// useSearchParams needs a Suspense boundary so the page shell can still be prerendered.
 export default function BrowsePage() {
-  return <PlaceholderPage title="Browse" note="Placeholder. Designed and built after Home." />;
+  return (
+    <Suspense>
+      <BrowseScreen />
+    </Suspense>
+  );
 }

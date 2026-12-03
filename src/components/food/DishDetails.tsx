@@ -137,6 +137,7 @@ function DishSheet({ dish, open, onClose }: { dish: Dish | null; open: boolean; 
         {/* Vendor */}
         <Link
           href={`/vendors/${dish.vendorId}`}
+          onClick={onClose}
           className="flex items-center gap-3 rounded-card bg-cream-100 p-3 focus-visible:outline-2 focus-visible:outline-primary-600"
         >
           <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-900 text-sm font-extrabold tracking-wide text-white">

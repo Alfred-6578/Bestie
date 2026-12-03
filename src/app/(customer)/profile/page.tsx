@@ -1,5 +1,8 @@
-import { PlaceholderPage } from "@/components/layout/PlaceholderPage";
+import type { Metadata } from "next";
+import { ProfileScreen } from "@/components/profile/ProfileScreen";
+
+export const metadata: Metadata = { title: "Profile · Bestie" };
 
 export default function ProfilePage() {
-  return <PlaceholderPage title="Profile" note="Placeholder. Designed and built after Home." />;
+  return <ProfileScreen />;
 }

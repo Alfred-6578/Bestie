@@ -2,14 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { BadgeCheck, Minus, Plus, ShoppingBag, Tag, Trash2, X } from "lucide-react";
+import { BadgeCheck, ChevronRight, Minus, Plus, ShoppingBag, Tag, Trash2, X } from "lucide-react";
 import { useArea } from "@/components/area/AreaProvider";
 import { useBudget } from "@/components/budget/BudgetProvider";
 import { DishCard } from "@/components/food/DishCard";
 import { DishThumb } from "@/components/food/DishThumb";
 import { Shelf } from "@/components/home/Shelf";
 import { HungryAside } from "@/components/orders/HungryAside";
-import { BudgetMeter } from "@/components/ui/BudgetMeter";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { formatClock, formatNaira, minutesUntil } from "@/lib/format";
 import { MOCK_EPOCH, getDishes } from "@/lib/mock/queries";
@@ -87,7 +86,6 @@ function LineRow({ dish, qty }: { dish: Dish; qty: number }) {
 
 function KitchenCard({ group }: { group: Group }) {
   const { setFulfilment } = useBasket();
-  const { budget } = useBudget();
   const now = useNow();
   const canDeliver = group.deliveryFee !== undefined;
   const minsLeft = group.isOpen && group.closesAt && now !== null ? minutesUntil(group.closesAt, now) : null;
@@ -95,7 +93,11 @@ function KitchenCard({ group }: { group: Group }) {
 
   return (
     <section aria-label={group.name} className="rounded-card bg-white p-3.5 shadow-card md:p-4">
-      <div className="flex items-center gap-3">
+      <Link
+        href={`/vendors/${group.vendorId}`}
+        aria-label={`${group.name}: see the menu`}
+        className="-m-1.5 flex items-center gap-3 rounded-card p-1.5 transition-colors hover:bg-cream-100 focus-visible:outline-2 focus-visible:outline-primary-600"
+      >
         <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-900 text-sm font-extrabold tracking-wide text-white">
           {initials(group.name)}
         </span>
@@ -119,7 +121,8 @@ function KitchenCard({ group }: { group: Group }) {
             )}
           </p>
         </div>
-      </div>
+        <ChevronRight aria-hidden className="size-5 shrink-0 text-ink-muted" />
+      </Link>
 
       {!group.isOpen && (
         <p className="mt-3 rounded-control bg-accent-100 px-3 py-2 text-[13px] font-semibold text-ink">
@@ -167,11 +170,6 @@ function KitchenCard({ group }: { group: Group }) {
           <div className="my-1 border-t border-cream-200" />
           <SummaryRow label="Total" value={formatNaira(group.total)} strong />
         </dl>
-        {budget !== null && (
-          <div className="mt-3">
-            <BudgetMeter spent={group.total} budget={budget} />
-          </div>
-        )}
         <div className="mt-4">
           {group.blocked ? (
             <Button size="lg" fullWidth disabled>
