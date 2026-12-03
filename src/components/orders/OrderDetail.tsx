@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { MapPin, Store } from "lucide-react";
+import { ChevronRight, MapPin, Store } from "lucide-react";
 import { SummaryRow } from "@/components/basket/BasketScreen";
 import { DishThumb } from "@/components/food/DishThumb";
 import { buttonClasses } from "@/components/ui/Button";
@@ -106,13 +106,17 @@ export function OrderDetail({ id }: { id: string }) {
 
       {/* Where / from */}
       <section aria-label={delivery ? "Delivery details" : "Pickup details"} className="mt-4 flex flex-col gap-3 rounded-card bg-white p-4 shadow-card md:p-5">
-        <div className="flex items-start gap-3">
+        <Link
+          href={`/vendors/${order.vendorId}`}
+          className="-m-2 flex items-start gap-3 rounded-control p-2 transition-colors hover:bg-cream-100 focus-visible:outline-2 focus-visible:outline-primary-600"
+        >
           <Store aria-hidden className="mt-0.5 size-5 shrink-0 text-ink-muted" />
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <p className="text-xs font-medium text-ink-muted">From</p>
             <p className="text-[15px] font-extrabold text-ink">{order.vendorName}</p>
           </div>
-        </div>
+          <ChevronRight aria-hidden className="mt-1.5 size-5 shrink-0 text-ink-muted" />
+        </Link>
         <div className="flex items-start gap-3">
           <MapPin aria-hidden className="mt-0.5 size-5 shrink-0 text-ink-muted" />
           <div className="min-w-0">

@@ -209,3 +209,12 @@ Every screen needs loading (skeleton), empty, error and offline states.
 
 ### Vendor screens (later)
 V1 Sign in / setup · V2 Today's menu · V3 Incoming orders · V4 Order history & earnings · V5 Payouts
+
+### Vendor page (/vendors/[id])
+Cover + initials avatar, name/verified, open/closing/closed tag, rating · area · ETA · delivery fee. Menu grouped by category (chips jump to sections), same DishCard and details sheet. Closed kitchens show a note and dimmed dishes. Sticky "View basket" bar shows only this kitchen's items. All mock kitchens are prerendered.
+
+### Browse and search (/browse)
+All state is in the URL (q, cat, max, budget, open, sort, area, tab), so Home's "View all" links, the footer's area links and the back button work. Meals | Kitchens toggle; category chips; Filters sheet (sort, highest price, open now); removable filter chips. Phones: sticky search row; desktop: the top bar's search is the page search (Enter from other pages goes to Browse). Recent searches kept in localStorage (`bestie.recent`). Matching is a mock (word match on names). "Fits your budget" links use `budget` (food + delivery); "Under ₦2,000" uses `max` (food only).
+
+### Profile (/profile)
+Signed out: a sign-in prompt (opens the mock sign-in sheet). Signed in: Account (phone, optional name → "Hi, Chidi"), Delivery details (area, street, rider note, shared with checkout, saved on the device), shortcut rows (orders, chats, basket with counts) and Sign out (keeps the basket). Desktop top bar: "Sign in" opens the sheet; once signed in it becomes a profile avatar.

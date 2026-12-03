@@ -1,18 +1,21 @@
 "use client";
 
-import { ChevronDown, Search } from "lucide-react";
+import { Suspense } from "react";
+import { ChevronDown, UserRound } from "lucide-react";
+import { useAuth } from "@/components/auth/AuthProvider";
+import { TopSearch } from "./TopSearch";
 import { useArea } from "@/components/area/AreaProvider";
 import { BasketButton } from "@/components/basket/BasketButton";
 import { buttonClasses } from "@/components/ui/Button";
 import Link from "next/link";
 
 /**
- * Desktop top bar, next to the sidebar: delivery area, search, basket, Sign in.
+ * Desktop top bar, next to the sidebar: delivery area, search, basket, Sign in (or the profile button).
  * Hidden below md (mobile uses the Home header + bottom tabs).
- * Search is a visual placeholder until Browse is built.
  */
 export function TopNav() {
   const { area, openPicker } = useArea();
+  const { signedIn, openSignIn } = useAuth();
 
   return (
     <header className="sticky top-0 z-40 hidden bg-cream-100/90 backdrop-blur md:block">
@@ -30,22 +33,25 @@ export function TopNav() {
           </span>
         </button>
 
-        <label className="ml-auto flex h-11 w-full max-w-xl items-center gap-2.5 rounded-control bg-white px-4 text-sm shadow-card focus-within:outline-2 focus-within:outline-primary-600">
-          <Search aria-hidden className="size-4.5 text-ink" />
-          <span className="sr-only">Search</span>
-          <input
-            type="search"
-            placeholder="Search jollof, amala, suya…"
-            className="w-full bg-transparent text-ink placeholder:text-ink-muted focus:outline-none"
-          />
-        </label>
+        <Suspense fallback={<div className="ml-auto h-11 w-full max-w-xl" />}>
+          <TopSearch />
+        </Suspense>
 
         <BasketButton />
 
-        {/* Signed-out state; becomes the account avatar (→ Profile) once auth exists. */}
-        <Link href="/profile" className={`${buttonClasses()} h-11 shrink-0 px-5`}>
-          Sign in
-        </Link>
+        {signedIn ? (
+          <Link
+            href="/profile"
+            aria-label="Your profile"
+            className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-900 text-white transition hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+          >
+            <UserRound aria-hidden className="size-5" />
+          </Link>
+        ) : (
+          <button type="button" onClick={() => openSignIn()} className={`${buttonClasses()} h-11 shrink-0 px-5`}>
+            Sign in
+          </button>
+        )}
       </div>
     </header>
   );

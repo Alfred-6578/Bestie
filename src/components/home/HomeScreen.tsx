@@ -63,8 +63,8 @@ export function HomeScreen() {
   return (
     <div className="flex flex-col gap-5 md:gap-8">
       {/* Mobile header + search (desktop uses the top bar) */}
-      <div className="flex flex-col gap-3 md:hidden">
-        <header className="flex items-center gap-2.5">
+      {/* The header row stays pinned while the page scrolls; the search row scrolls away. */}
+      <header className="sticky top-0 z-30 -mx-4 -mt-4 flex items-center gap-2.5 bg-cream-100 px-4 py-3 md:hidden">
           <LogoMark size={36} />
           <button
             type="button"
@@ -81,6 +81,7 @@ export function HomeScreen() {
           <BasketButton />
         </header>
 
+      <div className="-mt-2 flex flex-col gap-3 md:hidden">
         <div className="flex gap-2.5">
           <Link
             href="/browse"
@@ -108,7 +109,7 @@ export function HomeScreen() {
         <Shelf
           title={`Fits your ${formatNaira(budget)}`}
           subtitle={`${fits.length} ${fits.length === 1 ? "meal" : "meals"} ${near}`}
-          viewAllHref={`/browse?max=${budget}`}
+          viewAllHref={`/browse?budget=${budget}`}
           empty={<>Nothing under {formatNaira(budget)} right now. Try a higher amount or ask Bestie.</>}
         >
           {withBadge(fits.slice(0, SHELF_LIMIT)).map(([d, top]) => (
