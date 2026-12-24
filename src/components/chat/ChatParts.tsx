@@ -17,7 +17,7 @@ import { StepBar } from "@/components/orders/OrderParts";
 import { dishTotal } from "@/lib/pricing";
 import type { Dish } from "@/lib/types";
 
-/** One option Bestie offers: photo, dish, kitchen · distance, price, budget fit, delivery · time, and the two actions. */
+/** One option Bestyy offers: photo, dish, kitchen · distance, price, budget fit, delivery · time, and the two actions. */
 export function OptionCard({ dish, onChoose }: { dish: Dish; onChoose: (dish: Dish) => void }) {
   const { budget } = useBudget();
   const { qtyOf } = useBasket();
@@ -141,16 +141,16 @@ export function ConfirmCard({ vendorId, since, onChange }: { vendorId: string; s
           Change something
         </button>
       </div>
-      <p className="mt-2.5 text-xs text-ink-muted">Bestie never orders without your OK. Nothing is charged until you pay.</p>
+      <p className="mt-2.5 text-xs text-ink-muted">Bestyy never orders without your OK. Nothing is charged until you pay.</p>
     </div>
   );
 }
 
-/** "Bestie is typing": three dots, announced politely for screen readers. */
+/** "Bestyy is typing": three dots, announced politely for screen readers. */
 export function TypingBubble() {
   return (
     <div role="status" aria-live="polite" className="flex w-fit items-center gap-1.5 rounded-card bg-white px-4 py-3.5 shadow-card">
-      <span className="sr-only">Bestie is typing</span>
+      <span className="sr-only">Bestyy is typing</span>
       {[0, 1, 2].map((i) => (
         <span
           key={i}

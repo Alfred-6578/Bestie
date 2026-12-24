@@ -327,7 +327,7 @@ export function BrowseScreen() {
           <EmptyPlate className="size-32" />
           <h2 className="mt-3 text-xl font-extrabold tracking-tight text-ink">Nothing found</h2>
           <p className="mt-1 max-w-sm text-[15px] text-balance text-ink-muted">
-            {anyFilter ? "Try a different word or take off a filter." : "There are no meals to show right now."} Or ask Bestie, who can work from your budget.
+            {anyFilter ? "Try a different word or take off a filter." : "There are no meals to show right now."} Or ask Bestyy, who can work from your budget.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
             {anyFilter && (
@@ -336,7 +336,7 @@ export function BrowseScreen() {
               </Button>
             )}
             <Link href="/chat" className={buttonClasses({ size: "lg" })}>
-              Ask Bestie
+              Ask Bestyy
             </Link>
           </div>
         </div>

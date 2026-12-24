@@ -13,7 +13,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Bestie",
+  title: "Bestyy",
   description: "Find affordable food near you in Enugu",
 };
 

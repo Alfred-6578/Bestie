@@ -30,11 +30,11 @@ export function Sidebar() {
     >
       <Link
         href="/"
-        aria-label="Bestie home"
+        aria-label="Bestyy home"
         className="flex h-12 items-center gap-2.5 rounded-control px-2 focus-visible:outline-2 focus-visible:outline-primary-600"
       >
         <LogoMark size={36} />
-        <span className={`text-xl font-extrabold tracking-tight text-ink ${label}`}>Bestie</span>
+        <span className={`text-xl font-extrabold tracking-tight text-ink ${label}`}>Bestyy</span>
       </Link>
 
       <nav aria-label="Main" className="mt-6">

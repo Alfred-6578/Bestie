@@ -16,6 +16,7 @@ import { formatNaira } from "@/lib/format";
 import { useOrders } from "@/lib/orders";
 import { formatNgPhone } from "@/lib/phone";
 import { useStoredState } from "@/lib/useStoredState";
+import { DemoNotice } from "./DemoNotice";
 import { PaymentSheet, type PayMethod } from "./PaymentSheet";
 
 const METHODS: { id: PayMethod; label: string; hint: string; icon: typeof CreditCard }[] = [
@@ -160,7 +161,9 @@ export function CheckoutScreen() {
       <h1 className="mt-1 text-[22px] font-extrabold tracking-tight text-ink md:text-3xl">Checkout</h1>
       <p className="mt-0.5 text-sm text-ink-muted">
         {count} {count === 1 ? "item" : "items"} from {group?.name}
+        {otherKitchens > 0 && `. Your other ${otherKitchens === 1 ? "kitchen stays" : `${otherKitchens} kitchens stay`} in the basket until you pay for them.`}
       </p>
+      <DemoNotice className="mt-3" />
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_380px] lg:items-start">
         <div className="flex flex-col gap-4 lg:col-start-1 lg:row-start-1">

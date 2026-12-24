@@ -75,7 +75,7 @@ export function ProfileScreen() {
         <span aria-hidden className="flex size-24 items-center justify-center rounded-full bg-cream-200 text-ink-muted md:size-28">
           <UserRound className="size-10 md:size-12" strokeWidth={1.5} />
         </span>
-        <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-ink">Sign in to Bestie</h1>
+        <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-ink">Sign in to Bestyy</h1>
         <p className="mt-1.5 max-w-xs text-[15px] text-balance text-ink-muted">
           Follow your orders, keep your delivery address and check out faster. You only need your phone number.
         </p>
@@ -157,7 +157,7 @@ export function ProfileScreen() {
           <section aria-label="Shortcuts" className="rounded-card bg-white p-2 shadow-card">
             <ul className="flex flex-col">
               <LinkRow href="/orders" icon={ReceiptText} label="Your orders" detail={inProgress > 0 ? `${inProgress} in progress` : orders.length ? `${orders.length} past` : "None yet"} />
-              <LinkRow href="/chat" icon={MessageCircle} label="Bestie chats" detail={chats.length ? `${chats.length} saved` : "Ask for food by budget"} />
+              <LinkRow href="/chat" icon={MessageCircle} label="Bestyy chats" detail={chats.length ? `${chats.length} saved` : "Ask for food by budget"} />
               <LinkRow href="/basket" icon={ShoppingBag} label="Basket" detail={count ? `${count} ${count === 1 ? "item" : "items"}` : "Empty"} />
             </ul>
           </section>

@@ -1,5 +1,5 @@
 /**
- * Bestie logo mark: teal circle with a white "b" and a smile. Drawn as an SVG (traced from the
+ * Bestyy logo mark: teal circle with a white "b" and a smile. Drawn as an SVG (traced from the
  * supplied 56px PNG, kept in design-sources/brand) so it stays sharp at any size.
  * Same artwork lives in public/brand/logo-mark.svg and app/icon.svg (the favicon).
  */
@@ -19,7 +19,7 @@ export function Logo() {
   return (
     <span className="inline-flex items-center gap-2">
       <LogoMark />
-      <span className="text-xl font-extrabold tracking-tight text-ink">Bestie</span>
+      <span className="text-xl font-extrabold tracking-tight text-ink">Bestyy</span>
     </span>
   );
 }

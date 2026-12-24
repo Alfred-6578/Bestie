@@ -15,11 +15,9 @@ export function SiteFooter() {
           <p className="text-ink-muted">Affordable food from local spots in Enugu.</p>
         </div>
 
-        <nav aria-label="Bestie" className="flex flex-col gap-2">
-          <h2 className="font-bold text-ink">Bestie</h2>
+        <nav aria-label="Bestyy" className="flex flex-col gap-2">
+          <h2 className="font-bold text-ink">Bestyy</h2>
           <Link href="/help" className="text-ink-muted hover:text-primary-700">Help</Link>
-          <Link href="/about" className="text-ink-muted hover:text-primary-700">About</Link>
-          <Link href="/vendor" className="font-semibold text-primary-600 hover:text-primary-700">Sell on Bestie</Link>
           <Link href="/credits" className="text-ink-muted hover:text-primary-700">Photo credits</Link>
         </nav>
 
@@ -37,7 +35,7 @@ export function SiteFooter() {
         </nav>
       </div>
       <p className="border-t border-cream-200 py-4 text-center text-xs text-ink-muted">
-        © <CopyrightYear /> Bestie
+        © <CopyrightYear /> Bestyy
       </p>
     </footer>
   );

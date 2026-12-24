@@ -18,19 +18,19 @@ const HOME: NavItem = { href: "/", label: "Home", icon: HomeOutlineIcon, activeI
 export const NAV_ITEMS: NavItem[] = [
   HOME,
   { href: "/browse", label: "Browse", icon: Search },
-  { href: "/chat", label: "Ask Bestie", icon: MessageCircle },
+  { href: "/chat", label: "Ask Bestyy", icon: MessageCircle },
   { href: "/orders", label: "Orders", icon: ReceiptText },
   { href: "/profile", label: "Profile", icon: UserRound },
 ];
 
 /**
- * Desktop sidebar. "Ask Bestie" is in both navs (and opens from the Home hero).
+ * Desktop sidebar. "Ask Bestyy" is in both navs (and opens from the Home hero).
  * Profile is reached through the Sign in / account button at the bottom of the sidebar.
  */
 export const SIDEBAR_ITEMS: NavItem[] = [
   HOME,
   { href: "/browse", label: "Browse", icon: Search },
-  { href: "/chat", label: "Ask Bestie", icon: MessageCircle },
+  { href: "/chat", label: "Ask Bestyy", icon: MessageCircle },
   { href: "/orders", label: "Orders", icon: ReceiptText },
 ];
 

@@ -3,7 +3,7 @@ import { StyleguideDemo } from "./StyleguideDemo";
 
 // Internal review page for UI components. Not linked from the app; remove or protect before launch.
 export const metadata: Metadata = {
-  title: "Bestie style guide",
+  title: "Bestyy style guide",
   robots: { index: false, follow: false },
 };
 
