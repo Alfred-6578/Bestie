@@ -319,7 +319,6 @@ export function BasketScreen() {
           <h1 className="text-[22px] font-extrabold tracking-tight text-ink md:text-3xl">Your basket</h1>
           <p className="mt-0.5 text-sm text-ink-muted">
             {count} {count === 1 ? "item" : "items"} from {groups.length} {groups.length === 1 ? "kitchen" : "kitchens"}
-            {groups.length > 1 && ". You check out one kitchen at a time."}
           </p>
         </div>
         <button
@@ -339,6 +338,10 @@ export function BasketScreen() {
           {confirmClear ? "Tap again to clear" : "Clear basket"}
         </button>
       </div>
+
+      {groups.length > 1 && (
+        <p className="mt-2 text-sm text-ink-muted">Each kitchen is paid for separately, with its own delivery fee and total. Once you pay one, the others stay here.</p>
+      )}
 
       {/* Phones: promo on top, then the kitchens. lg+: kitchens left, promo + suggestions in a sticky right column. */}
       <div className="mt-4 flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-8">

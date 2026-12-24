@@ -200,7 +200,7 @@ export function ChatsList({ chats, activeId, now, onOpen, onRename, onTogglePin,
       </label>
 
       {chats.length === 0 ? (
-        <p className="py-6 text-center text-sm text-ink-muted">No chats yet. Ask Bestie for food and it&apos;s saved here.</p>
+        <p className="py-6 text-center text-sm text-ink-muted">No chats yet. Ask Bestyy for food and it&apos;s saved here.</p>
       ) : sections.length === 0 ? (
         <p className="py-6 text-center text-sm text-ink-muted">No chats match &ldquo;{query.trim()}&rdquo;.</p>
       ) : (

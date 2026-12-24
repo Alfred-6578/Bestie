@@ -23,7 +23,7 @@ const rangeHint = (n: number) =>
 
 /**
  * The budget hero: deep teal (solid, no gradient) with a style-C food illustration, the giant
- * budget number (typed directly; it's an input), quick budget chips and the orange "Ask Bestie" button.
+ * budget number (typed directly; it's an input), quick budget chips and the orange "Ask Bestyy" button.
  */
 export function BudgetHero({
   budget,
@@ -80,7 +80,7 @@ export function BudgetHero({
   const status: { text: string; warn: boolean } = hint
     ? { text: hint, warn: true }
     : empty
-      ? { text: "Type an amount or pick one", warn: false }
+      ? { text: "Type or pick one", warn: false }
       : budget !== null && fitCount !== undefined
         ? fitCount === 0
           ? { text: "Nothing fits yet · try a bit more", warn: true }
@@ -110,25 +110,25 @@ export function BudgetHero({
           alt=""
           aria-hidden
           decoding="async"
-          className="pointer-events-none absolute -top-1 -right-6 w-[190px] select-none md:-top-3 md:-right-16 md:h-[112%] md:w-auto lg:right-10 lg:h-[120%]"
+          className="pointer-events-none absolute -top-2 -right-5 w-[165px] select-none md:-top-3 md:-right-16 md:h-[112%] md:w-auto lg:right-10 lg:h-[120%]"
         />
       </picture>
 
-      <div className="relative px-[18px] pt-[18px] pb-4 md:px-8 md:pt-8 md:pb-8">
-        <span className="inline-block rounded-tag bg-accent-500 px-2 py-1 text-[11px] font-extrabold tracking-[0.04em] text-ink uppercase">
+      <div className="relative px-[18px] pt-4 pb-3.5 md:px-8 md:pt-8 md:pb-8">
+        <span className="hidden rounded-tag bg-accent-500 px-2 py-1 text-[11px] font-extrabold tracking-[0.04em] text-ink uppercase md:inline-block">
           Your budget
         </span>
-        <h2 id="budget-heading" className="mt-3 text-[15px] font-bold text-white/85">
-          Today you&apos;re spending
+        <h2 id="budget-heading" className="text-[15px] font-bold text-white/85 md:mt-3">
+          Set your food budget
         </h2>
 
         {/* The amount is the input. Tapping the ₦ or the pencil focuses it too. */}
         <div className="mt-1 flex items-start gap-1">
           <label
             htmlFor="budget-amount"
-            className={`flex h-[63px] cursor-text items-center leading-none font-extrabold tracking-[-0.04em] tabular-nums md:h-20 md:text-[64px] ${
+            className={`flex h-14 cursor-text items-center leading-none font-extrabold tracking-[-0.04em] tabular-nums md:h-20 md:text-[64px] ${
               // Phones: six-digit amounts step down so they don't run into the illustration (the row has a fixed height, so the hero's height never changes).
-              text.length > 6 ? "text-[42px]" : "text-[50px]"
+              text.length > 6 ? "text-[38px]" : "text-[44px]"
             }`}
           >
             <span aria-hidden className={empty ? "text-white/25" : "text-white/50"}>
@@ -195,13 +195,13 @@ export function BudgetHero({
         <p
           id="budget-hint"
           aria-live="polite"
-          className={`mt-2 text-sm font-semibold ${status.warn ? "text-accent-300" : "text-white/85"} ${status.text ? "" : "invisible"}`}
+          className={`mt-1 text-sm font-semibold ${status.warn ? "text-accent-300" : "text-white/85"} ${status.text ? "" : "invisible"}`}
         >
           {/* Non-breaking space keeps the line's height when there's nothing to say. */}
           {status.text || "\u00a0"}
         </p>
 
-        <div className="mt-4 flex max-w-md gap-1.5" role="group" aria-label="Quick budgets">
+        <div className="mt-3 flex max-w-md gap-1.5" role="group" aria-label="Quick budgets">
           {QUICK_BUDGETS.map((n) => (
             <Chip
               key={n}
@@ -220,7 +220,7 @@ export function BudgetHero({
           href={budget ? `/chat?budget=${budget}` : "/chat"}
           className="mt-2.5 flex h-11 max-w-md items-center justify-between rounded-button bg-accent-500 pr-1.5 pl-4 text-sm font-extrabold text-cream-100 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.98]"
         >
-          Ask Bestie what to eat
+          Ask Bestyy what to eat
           <span aria-hidden className="flex size-8 items-center justify-center rounded-[2px] bg-ink text-white">
             <ArrowRight className="size-4" />
           </span>

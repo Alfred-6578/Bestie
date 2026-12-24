@@ -3,7 +3,7 @@ import { dishTotal } from "./pricing";
 import type { Dish, DishCategory } from "./types";
 
 /**
- * MOCK "brain" for the Bestie chat: no AI backend yet, so replies are built from the mock dishes.
+ * MOCK "brain" for the Bestyy chat: no AI backend yet, so replies are built from the mock dishes.
  * It reads a budget ("₦2,500", "3k") and a few keywords, then picks dishes whose price + delivery
  * fits. A real backend replaces `answer()`; the chat screen only depends on the `Reply` shape.
  */
@@ -95,7 +95,7 @@ const MOOD_CHIPS: Quick[] = [
   { label: "Breakfast", send: "Breakfast" },
 ];
 
-/** What Bestie says to a message. Pure: same input, same reply. */
+/** What Bestyy says to a message. Pure: same input, same reply. */
 export function answer(input: string, ctx: EngineContext): Reply {
   const text = input.trim();
   const lower = text.toLowerCase();

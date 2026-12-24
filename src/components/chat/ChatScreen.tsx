@@ -210,7 +210,7 @@ export function ChatScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chats]);
 
-  /** `shownText` is what appears in the bubble; `askText` is what Bestie reads (they differ for quick actions). */
+  /** `shownText` is what appears in the bubble; `askText` is what Bestyy reads (they differ for quick actions). */
   function send(shownText: string, askText = shownText) {
     const t = shownText.trim();
     if (!t || typing) return;
@@ -286,7 +286,7 @@ export function ChatScreen() {
         <div className="flex items-center gap-3">
           <LogoMark size={40} />
           <div className="min-w-0 flex-1">
-            <h1 className="text-[20px] leading-tight font-extrabold tracking-tight text-ink">Bestie</h1>
+            <h1 className="text-[20px] leading-tight font-extrabold tracking-tight text-ink">Bestyy</h1>
             <p className="text-xs text-ink-muted">Demo mode · replies are simulated</p>
           </div>
           {(chats.length > 0 || messages.length > 0) && (
@@ -336,15 +336,15 @@ export function ChatScreen() {
       </header>
 
       {/* Conversation */}
-      <div role="log" aria-label="Conversation with Bestie" aria-live="polite" className="flex flex-1 flex-col gap-3 py-2">
+      <div role="log" aria-label="Conversation with Bestyy" aria-live="polite" className="flex flex-1 flex-col gap-3 py-2">
         <div className="max-w-[88%] rounded-card bg-white px-4 py-3 text-[15px] leading-relaxed text-ink shadow-card">
-          Hi! I&apos;m Bestie. Tell me your budget and what you&apos;re craving, and I&apos;ll find food that fits, delivery included.
+          Hi! I&apos;m Bestyy. Tell me your budget and what you&apos;re craving, and I&apos;ll find food that fits, delivery included.
         </div>
 
         {messages.length === 0 && (
           <div className="flex flex-wrap gap-2" role="group" aria-label="Suggestions">
             {STARTERS.map((s) => (
-              <Chip key={s.label} onClick={() => send(s.send)}>
+              <Chip tone="suggest" key={s.label} onClick={() => send(s.send)}>
                 {s.label}
               </Chip>
             ))}
@@ -372,11 +372,11 @@ export function ChatScreen() {
                 <p className="text-xs text-ink-muted">Prices from {placedLabel(m.at, now).replace(/^(Today|Yesterday)/, (w) => w.toLowerCase())}. Tap Details to check today&apos;s price.</p>
               )}
               {m.confirm && <ConfirmCard vendorId={m.confirm.vendorId} since={m.at} onChange={() => send("Show me something else")} />}
-              {/* Quick replies only on the latest Bestie message. */}
+              {/* Quick replies only on the latest Bestyy message. */}
               {m.quick && m.id === lastBestie?.id && !typing && (
                 <div className="flex flex-wrap gap-2" role="group" aria-label="Quick replies">
                   {m.quick.map((q) => (
-                    <Chip key={q.label} onClick={() => (q.action === "area" ? openPicker() : send(q.send ?? q.label))}>
+                    <Chip tone="suggest" key={q.label} onClick={() => (q.action === "area" ? openPicker() : send(q.send ?? q.label))}>
                       {q.label}
                     </Chip>
                   ))}
@@ -399,7 +399,7 @@ export function ChatScreen() {
         className="sticky bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-20 -mx-4 flex gap-2 bg-cream-100 px-4 pt-2 pb-3 md:bottom-0 md:mx-0 md:px-0"
       >
         <label htmlFor="chat-input" className="sr-only">
-          Message Bestie
+          Message Bestyy
         </label>
         <input
           id="chat-input"

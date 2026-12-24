@@ -6,7 +6,7 @@ import type { Dish } from "./types";
 import { useStoredState } from "./useStoredState";
 
 /**
- * Saved Bestie conversations, in this browser (localStorage). MOCK persistence: the real app
+ * Saved Bestyy conversations, in this browser (localStorage). MOCK persistence: the real app
  * keeps chats on the server. The outcome shown in the list ("✓ Ordered ₦X") is NOT stored: it is
  * worked out from the orders, so it can't go out of date.
  */

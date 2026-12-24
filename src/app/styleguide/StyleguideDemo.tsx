@@ -92,7 +92,7 @@ export function StyleguideDemo() {
           <div className="flex max-w-sm flex-col items-center gap-2 rounded-card bg-cream-200 p-6 text-center">
             <EmptyPlate className="size-40" />
             <p className="text-[17px] font-extrabold text-ink">Nothing under ₦800 near you</p>
-            <p className="text-sm text-ink-muted">Try a higher budget or ask Bestie.</p>
+            <p className="text-sm text-ink-muted">Try a higher budget or ask Bestyy.</p>
           </div>
         </Section>
 

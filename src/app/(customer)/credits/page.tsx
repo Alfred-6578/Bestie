@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PHOTO_CREDITS, photoUrl } from "@/lib/mock/photos";
 
-export const metadata: Metadata = { title: "Photo credits · Bestie" };
+export const metadata: Metadata = { title: "Photo credits · Bestyy" };
 
 /** Attribution for the mock food photos (required by CC BY-SA 4.0). */
 export default function CreditsPage() {

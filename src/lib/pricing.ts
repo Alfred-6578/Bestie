@@ -17,7 +17,7 @@ export const SERVICE_FEE = 100;
 
 /** Promo codes. MOCK: real codes and terms come from the backend. */
 export const PROMOS = {
-  BESTIE500: { label: "₦500 off your first meal", off: 500, minItems: 1500 },
+  BESTYY500: { label: "₦500 off your first meal", off: 500, minItems: 1500 },
 } as const;
 export type PromoCode = keyof typeof PROMOS;
 

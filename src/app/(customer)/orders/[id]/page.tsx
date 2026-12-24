@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { OrderDetail } from "@/components/orders/OrderDetail";
 
-export const metadata: Metadata = { title: "Track your order · Bestie" };
+export const metadata: Metadata = { title: "Track your order · Bestyy" };
 
 // Orders are saved in the browser (mock), so the id is looked up on the client. One example id is
 // prebuilt so the page shell can be prerendered; other ids render on demand.

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { ArrowRight, Check, Copy } from "lucide-react";
 
 /** MOCK promo code and terms until the business decides the real offer. */
-const PROMO_CODE = "BESTIE500";
+const PROMO_CODE = "BESTYY500";
 const PROMO_TERMS = "Min. order ₦1,500"; // "first meal" already implies new customers
 
 /**

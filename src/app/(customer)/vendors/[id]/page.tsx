@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { VendorScreen } from "@/components/vendor/VendorScreen";
 import { VENDORS } from "@/lib/mock/data";
 
-export const metadata: Metadata = { title: "Kitchen · Bestie" };
+export const metadata: Metadata = { title: "Kitchen · Bestyy" };
 
 // Every mock kitchen is prebuilt; the page itself reads the id on the server and hands it to the client screen.
 export function generateStaticParams() {

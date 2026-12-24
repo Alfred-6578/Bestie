@@ -8,12 +8,14 @@ import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { formatNaira } from "@/lib/format";
 
+import { DemoNotice } from "./DemoNotice";
+
 export type PayMethod = "card" | "transfer";
 
 type Step = "transfer" | "processing" | "success";
 
 /** MOCK bank details. The real virtual account comes from the payment provider per order. */
-const TRANSFER = { bank: "Wema Bank", name: "Bestie Payments", number: "0123456789" };
+const TRANSFER = { bank: "Wema Bank", name: "Bestyy Payments", number: "0123456789" };
 
 /**
  * Payment, all MOCK (no provider yet): card → processing → success; bank transfer → account details →
@@ -114,6 +116,8 @@ export function PaymentSheet({
         ) : undefined
       }
     >
+      {step !== "transfer" && <DemoNotice className="mb-3" />}
+
       {step === "processing" && (
         <div className="flex flex-col items-center gap-4 py-10 text-center" role="status" aria-live="polite">
           <span aria-hidden className="size-12 animate-spin rounded-full border-4 border-cream-200 border-t-primary-600" />

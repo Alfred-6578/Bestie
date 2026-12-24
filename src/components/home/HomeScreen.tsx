@@ -30,7 +30,7 @@ const withBadge = (row: Dish[]) => {
 
 /**
  * Home, Warm direction: cream background, real food photos, budget hero, category photos,
- * photo cards with quick-add. Bestie's core stays: the budget leads, cards show "₦X left".
+ * photo cards with quick-add. Bestyy's core stays: the budget leads, cards show "₦X left".
  * Signed-out version (the only one until auth exists).
  */
 export function HomeScreen() {
@@ -110,7 +110,7 @@ export function HomeScreen() {
           title={`Fits your ${formatNaira(budget)}`}
           subtitle={`${fits.length} ${fits.length === 1 ? "meal" : "meals"} ${near}`}
           viewAllHref={`/browse?budget=${budget}`}
-          empty={<>Nothing under {formatNaira(budget)} right now. Try a higher amount or ask Bestie.</>}
+          empty={<>Nothing under {formatNaira(budget)} right now. Try a higher amount or ask Bestyy.</>}
         >
           {withBadge(fits.slice(0, SHELF_LIMIT)).map(([d, top]) => (
             <DishCard key={d.id} dish={d} budget={cardBudget} bestseller={top} />
