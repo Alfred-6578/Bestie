@@ -37,7 +37,7 @@ function Row({ dish }: { dish: Dish }) {
         type="button"
         onClick={() => add(dish)}
         aria-label={qty ? `Add another ${dish.name} (${qty} in basket)` : `Add ${dish.name} to basket`}
-        className="relative z-10 flex size-[34px] shrink-0 items-center justify-center rounded-full bg-primary-600 text-sm font-extrabold text-white tabular-nums transition before:absolute before:-inset-[5px] before:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 active:scale-90"
+        className="relative z-10 flex size-[34px] shrink-0 items-center justify-center rounded-full bg-brand-gradient text-sm font-extrabold text-cream-100 tabular-nums transition before:absolute before:-inset-[5px] before:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 active:scale-90"
       >
         {qty ? qty : <Plus aria-hidden className="size-5" strokeWidth={2.6} />}
       </button>

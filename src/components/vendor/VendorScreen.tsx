@@ -110,7 +110,7 @@ export function VendorScreen({ id }: { id: string }) {
               <span>{vendor.name}</span>
               {vendor.verified && (
                 <>
-                  <BadgeCheck aria-hidden className="size-5 shrink-0 fill-primary-600 text-white md:size-6" />
+                  <BadgeCheck aria-hidden className="size-5 shrink-0 fill-primary-400 text-white md:size-6" />
                   <span className="sr-only">(verified)</span>
                 </>
               )}
@@ -184,7 +184,7 @@ export function VendorScreen({ id }: { id: string }) {
         <div className="pointer-events-none sticky bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-20 mt-6 md:bottom-4">
           <Link
             href="/basket"
-            className="pointer-events-auto mx-auto flex max-w-xl items-center gap-3 rounded-card bg-primary-600 px-4 py-3 text-white shadow-float transition active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+            className="pointer-events-auto mx-auto flex max-w-xl items-center gap-3 rounded-card bg-brand-gradient px-4 py-3 text-cream-100 shadow-float transition active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
           >
             <ShoppingBag aria-hidden className="size-5 shrink-0" />
             <span className="min-w-0 flex-1 truncate text-[15px] font-extrabold">

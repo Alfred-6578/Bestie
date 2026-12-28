@@ -252,7 +252,7 @@ export function OrdersScreen() {
                     >
                       {t.label}
                       <span
-                        className={`rounded-full px-1.5 text-xs tabular-nums ${selected ? "bg-primary-600 text-white" : "bg-cream-200 text-ink-muted"}`}
+                        className={`rounded-full px-1.5 text-xs tabular-nums ${selected ? "bg-brand-gradient text-cream-100" : "bg-cream-200 text-ink-muted"}`}
                       >
                         {t.count}
                       </span>

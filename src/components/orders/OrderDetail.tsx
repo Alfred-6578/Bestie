@@ -85,7 +85,7 @@ export function OrderDetail({ id }: { id: string }) {
             const last = i === p.steps.length - 1;
             return (
               <li key={s.key} className="relative flex gap-3 pb-5 last:pb-0" aria-current={s.current ? "step" : undefined}>
-                {!last && <span aria-hidden className={`absolute top-6 bottom-0 left-[11px] w-0.5 ${p.steps[i + 1].done ? "bg-primary-600" : "bg-cream-200"}`} />}
+                {!last && <span aria-hidden className={`absolute top-6 bottom-0 left-[11px] w-0.5 ${p.steps[i + 1].done ? "bg-primary-400" : "bg-cream-200"}`} />}
                 {s.done ? (
                   <Tick />
                 ) : (

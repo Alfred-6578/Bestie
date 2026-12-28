@@ -353,7 +353,7 @@ export function ChatScreen() {
 
         {messages.map((m) =>
           m.role === "user" ? (
-            <div key={m.id} className="ml-auto max-w-[85%] rounded-card bg-primary-600 px-4 py-3 text-[15px] leading-snug font-semibold text-white">
+            <div key={m.id} className="ml-auto max-w-[85%] rounded-card bg-brand-gradient px-4 py-3 text-[15px] leading-snug font-semibold text-cream-100">
               {m.text}
             </div>
           ) : (
@@ -414,7 +414,7 @@ export function ChatScreen() {
           type="submit"
           aria-label="Send"
           disabled={!text.trim() || typing}
-          className="flex size-12 shrink-0 items-center justify-center rounded-control bg-primary-600 text-white transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 active:scale-95 disabled:bg-neutral-200 disabled:text-neutral-600"
+          className="flex size-12 shrink-0 items-center justify-center rounded-control bg-brand-gradient text-cream-100 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 active:scale-95 disabled:bg-none disabled:bg-neutral-200 disabled:text-neutral-600"
         >
           <Send aria-hidden className="size-5" />
         </button>

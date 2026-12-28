@@ -9,10 +9,10 @@ const base =
   "disabled:pointer-events-none active:scale-[0.98]";
 
 const variants: Record<Variant, string> = {
-  // Agreed rule: solid primary-600, white bold text; pressed primary-700. No hover colour change.
+  // Logo-turquoise gradient (primary-300 to 500, see bg-brand-gradient) with soft white (cream-100) bold text, by user choice (~2:1, below WCAG; primary-600 is the passing fallback); pressed primary-500. No hover colour change.
   primary:
-    "bg-primary-600 text-white active:bg-primary-700 " +
-    "disabled:bg-neutral-200 disabled:text-neutral-600",
+    "bg-brand-gradient text-cream-100 active:bg-none active:bg-primary-500 " +
+    "disabled:bg-none disabled:bg-neutral-200 disabled:text-neutral-600",
   secondary:
     "border border-primary-600 bg-white text-primary-600 " +
     "disabled:border-neutral-200 disabled:text-neutral-600",

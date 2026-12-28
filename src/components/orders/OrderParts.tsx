@@ -36,7 +36,7 @@ export function StepBar({ steps }: { steps: { label: string; done: boolean; curr
     <div>
       <div aria-hidden className="flex gap-1">
         {steps.map((s, i) => (
-          <span key={i} className={`h-1.5 flex-1 rounded-tag ${s.done ? "bg-primary-600" : "bg-cream-200"}`} />
+          <span key={i} className={`h-1.5 flex-1 rounded-tag ${s.done ? "bg-primary-400" : "bg-cream-200"}`} />
         ))}
       </div>
       <ol className="mt-1.5 flex gap-1" aria-label="Progress">
@@ -56,7 +56,7 @@ export function StepBar({ steps }: { steps: { label: string; done: boolean; curr
 
 export function Tick() {
   return (
-    <span aria-hidden className="flex size-6 items-center justify-center rounded-full bg-primary-600 text-white">
+    <span aria-hidden className="flex size-6 items-center justify-center rounded-full bg-brand-gradient text-cream-100">
       <Check className="size-3.5" strokeWidth={3.2} />
     </span>
   );

@@ -48,7 +48,7 @@ export function TopNav() {
             <UserRound aria-hidden className="size-5" />
           </Link>
         ) : (
-          <button type="button" onClick={() => openSignIn()} className={`${buttonClasses()} h-11 shrink-0 px-5`}>
+          <button type="button" onClick={() => openSignIn()} className={`${buttonClasses()} h-11 shrink-0 bg-none! bg-primary-400 px-5`}>
             Sign in
           </button>
         )}
