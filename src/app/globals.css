@@ -5,9 +5,10 @@
  * Usage in Tailwind: bg-primary-400, text-neutral-800, border-error-500, bg-accent-100, etc.
  *
  * Contrast notes (WCAG, against white unless stated):
- * - White text: only on primary-600 and darker for small text (600 = 6.0:1).
- *   primary-500 (3.7:1) is OK for white text only if it is large/bold (>= 19px bold).
- * - Dark text (#333) on primary-300 / 400 passes (9.9:1 / 6.5:1).
+ * - Teal scale is built on the logo turquoise (primary-400 = #23c7b2, exactly the logo).
+ * - White text: only on primary-600 and darker for small text (600 = 6.1:1).
+ *   primary-500 (about 3.3:1) is OK for white text only if it is large/bold (>= 19px bold).
+ * - Dark text (#333) on primary-300 / 400 passes. 400 is too light for text on cream. It is used as a fill with soft white (cream-100) text, by user choice (~2:1, like the orange buttons); the passing fallback is a dark text colour or primary-600 behind white.
  * - Body text: neutral-1000. Secondary text: neutral-800 or darker
  *   (neutral-700 is 4.48:1, just under 4.5, so do not use it for text).
  * - Accent is for prices, tags and labels only; interactive elements stay primary.
@@ -28,16 +29,16 @@
  */
 @theme {
   /* Primary (teal) — 100–500 from the Figr palette, 600–900 added */
-  --color-primary-100: #b0fff4;
-  --color-primary-200: #60ffe8;
-  --color-primary-300: #11ffdd;
-  --color-primary-400: #00d2b4;
-  --color-primary-500: #009580;
-  --color-primary-600: #00705f;
-  --color-primary-700: #005a4d;
+  --color-primary-100: #c9f5ee;
+  --color-primary-200: #8fe9dc;
+  --color-primary-300: #5ad9c8;
+  --color-primary-400: #23c7b2; /* the logo turquoise, exactly */
+  --color-primary-500: #1a9e8d;
+  --color-primary-600: #126e61;
+  --color-primary-700: #0e584e;
   --color-primary-800: #00443a;
   --color-primary-900: #002e27;
-  --color-primary-alpha-10: rgb(17 255 221 / 0.1);
+  --color-primary-alpha-10: rgb(35 199 178 / 0.1);
 
   /* Neutral (gray) — from the Figr palette */
   --color-neutral-100: #ffffff;
@@ -129,6 +130,11 @@ html:has(dialog.sheet[open]) { overflow: hidden; }
 
 /* Bottom sheet entrance (see components/ui/BottomSheet.tsx).
  * Mobile slides up; md+ fades/scales in as a centred modal. Disabled for reduced motion. */
+/* Turquoise fill for buttons and badges: the logo turquoise easing into primary-500. */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(160deg, var(--color-primary-300) 0%, var(--color-primary-400) 45%, var(--color-primary-500) 100%);
+}
+
 @keyframes sheet-up {
   from { transform: translateY(100%); }
   to { transform: translateY(0); }

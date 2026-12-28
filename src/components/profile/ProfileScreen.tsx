@@ -166,10 +166,7 @@ export function ProfileScreen() {
             Sign out
           </Button>
           <p className="text-center text-xs text-ink-muted">
-            Signing out keeps your basket.{" "}
-            <Link href="/credits" className="font-bold underline-offset-2 hover:underline">
-              Photo credits
-            </Link>
+            Signing out keeps your basket.
           </p>
         </div>
       </div>

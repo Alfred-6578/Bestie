@@ -172,7 +172,7 @@ export function PaymentSheet({
 
       {step === "success" && (
         <div className="flex flex-col items-center gap-5 pt-4 pb-2 text-center">
-          <span aria-hidden className="flex size-16 items-center justify-center rounded-full bg-primary-600 text-white">
+          <span aria-hidden className="flex size-16 items-center justify-center rounded-full bg-brand-gradient text-cream-100">
             <Check className="size-9" strokeWidth={3} />
           </span>
           <div>

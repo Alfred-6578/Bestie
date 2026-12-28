@@ -1,6 +1,6 @@
 /**
  * MOCK food photos from Wikimedia Commons, used until real vendor photos exist.
- * Most are CC BY-SA 4.0, which REQUIRES crediting the author (see /credits).
+ * Most are CC BY-SA 4.0, which REQUIRES crediting the author (the /credits page was removed; the credits are kept in docs/photo-credits.md).
  * Files live in public/mock/photos/ (640px-wide thumbnails).
  */
 export type PhotoKey =

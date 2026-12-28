@@ -25,7 +25,7 @@ For the backend developer. Answers the 12 questions in order. Everything here wa
 ```
 src/app/                routes (App Router)
   (customer)/           the customer app: page.tsx (Home), browse, vendors/[id], basket,
-                        checkout, orders, orders/[id], chat, profile, credits
+                        checkout, orders, orders/[id], chat, profile, help, about, vendor
   styleguide/           internal component showcase
 src/components/         grouped by feature: basket, browse, chat, checkout, food, home,
                         layout, orders, profile, vendor, auth, area, budget, ui (Button, Chip,
@@ -124,7 +124,7 @@ Accessibility and mobile-first layout were checked by hand, not with automated t
 
 - **No Figma file.** The design was built directly in code. The reasons behind decisions are in `docs/ui-decisions.md`: colours (cream background, orange for selling, teal for tappable), radius scale, price styling.
 - Colour, spacing and radius tokens: `src/app/globals.css`. Live component showcase: `/styleguide`.
-- Images in `public/` (category images, hero, promo, brand logo) and `public/mock/photos` (food photos; licences listed on `/credits` and in `src/lib/mock/photos.ts`).
+- Images in `public/` (category images, hero, promo, brand logo) and `public/mock/photos` (food photos; credits in `docs/photo-credits.md` and `src/lib/mock/photos.ts`; they are CC BY-SA, so credit them or replace them before a public launch).
 - `design-sources/` holds original large images (about 30 MB, tracked in git). Not needed to run the app.
 - Missing images: category pictures for beans, noodles and grills.
 

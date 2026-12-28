@@ -25,7 +25,7 @@ export function BudgetMeter({ spent, budget }: { spent: number; budget: number }
       </div>
       <div aria-hidden className="h-1.5 overflow-hidden rounded-tag bg-neutral-200">
         <div
-          className={`h-full transition-[width] duration-300 ${over ? "bg-warning-500" : "bg-primary-600"}`}
+          className={`h-full transition-[width] duration-300 ${over ? "bg-warning-500" : "bg-primary-400"}`}
           style={{ width: `${pct}%` }}
         />
       </div>

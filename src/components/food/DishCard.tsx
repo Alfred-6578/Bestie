@@ -103,12 +103,12 @@ export function DishCard({ dish, budget, bestseller = false }: DishCardProps) {
                 type="button"
                 onClick={() => add(dish)}
                 aria-label={`Add ${dish.name} to basket`}
-                className={`relative z-10 flex size-[34px] shrink-0 items-center justify-center rounded-full bg-primary-600 text-white transition before:absolute before:-inset-[5px] before:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 active:scale-90`}
+                className={`relative z-10 flex size-[34px] shrink-0 items-center justify-center rounded-full bg-brand-gradient text-cream-100 transition before:absolute before:-inset-[5px] before:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 active:scale-90`}
               >
                 <Plus aria-hidden className="size-5" strokeWidth={2.6} />
               </button>
             ) : (
-              <div role="group" aria-label={`${dish.name} in basket`} className="relative z-10 flex h-[34px] shrink-0 items-center rounded-full bg-primary-600 text-white">
+              <div role="group" aria-label={`${dish.name} in basket`} className="relative z-10 flex h-[34px] shrink-0 items-center rounded-full bg-brand-gradient text-cream-100">
                 <button
                   type="button"
                   onClick={() => remove(dish.id)}
