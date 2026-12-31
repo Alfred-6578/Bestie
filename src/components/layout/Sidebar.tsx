@@ -30,7 +30,7 @@ export function Sidebar({ collapsed = false, onToggle }: { collapsed?: boolean; 
     >
       {/* lg and up: the logo is the collapse / expand button. Below lg the sidebar can't collapse, so it is the Home link. */}
       <Link
-        href="/"
+        href="/home"
         aria-label="Bestyy home"
         className="flex h-12 items-center gap-2.5 rounded-control px-2 focus-visible:outline-2 focus-visible:outline-primary-600 lg:hidden"
       >

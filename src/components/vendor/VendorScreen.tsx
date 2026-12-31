@@ -39,7 +39,7 @@ export function VendorScreen({ id }: { id: string }) {
       <div className="mx-auto flex min-h-[50dvh] max-w-2xl flex-col items-center justify-center rounded-box bg-white px-6 py-10 text-center shadow-card">
         <h1 className="text-2xl font-extrabold tracking-tight text-ink">We can&apos;t find that kitchen</h1>
         <p className="mt-1.5 max-w-xs text-[15px] text-balance text-ink-muted">It may have closed down or the link is wrong.</p>
-        <Link href="/" className={`${buttonClasses({ size: "lg" })} mt-6`}>
+        <Link href="/home" className={`${buttonClasses({ size: "lg" })} mt-6`}>
           Browse meals
         </Link>
       </div>
@@ -77,7 +77,7 @@ export function VendorScreen({ id }: { id: string }) {
           <div className="absolute inset-x-0 top-0 flex items-start justify-between p-3 md:p-4">
             <button
               type="button"
-              onClick={() => (window.history.length > 1 ? router.back() : router.push("/"))}
+              onClick={() => (window.history.length > 1 ? router.back() : router.push("/home"))}
               aria-label="Back"
               className="flex size-11 items-center justify-center rounded-full bg-white text-ink shadow-card transition hover:shadow-float focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 md:h-10 md:w-auto md:gap-1.5 md:px-4 md:text-sm md:font-extrabold"
             >
