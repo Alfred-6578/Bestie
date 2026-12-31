@@ -209,7 +209,7 @@ export function OrdersScreen() {
         empty(
           "No orders yet",
           "When you place an order you can follow it here.",
-          <Link href="/" className={buttonClasses({ size: "lg" })}>
+          <Link href="/home" className={buttonClasses({ size: "lg" })}>
             Browse meals
           </Link>,
         )

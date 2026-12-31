@@ -279,7 +279,7 @@ function EmptyBasket({ budget }: { budget: number | null }) {
         </span>
         <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-ink md:text-[28px]">Your basket is empty</h1>
         <p className="mt-1.5 max-w-xs text-[15px] text-balance text-ink-muted">Add a meal and it shows up here.</p>
-        <Link href="/" className={`${buttonClasses({ size: "lg" })} mt-6`}>
+        <Link href="/home" className={`${buttonClasses({ size: "lg" })} mt-6`}>
           Browse meals
         </Link>
       </div>

@@ -12,7 +12,7 @@ export type NavItem = {
   activeIcon?: Icon;
 };
 
-const HOME: NavItem = { href: "/", label: "Home", icon: HomeOutlineIcon, activeIcon: HomeFilledIcon };
+const HOME: NavItem = { href: "/home", label: "Home", icon: HomeOutlineIcon, activeIcon: HomeFilledIcon };
 
 /** Mobile bottom tabs. */
 export const NAV_ITEMS: NavItem[] = [
@@ -34,8 +34,7 @@ export const SIDEBAR_ITEMS: NavItem[] = [
   { href: "/orders", label: "Orders", icon: ReceiptText },
 ];
 
-/** "/" only matches exactly; other items also match their sub-pages (e.g. /orders/123). */
+/** An item matches its own page and its sub-pages (e.g. /orders/123). */
 export function isActive(pathname: string, href: string): boolean {
-  if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }

@@ -108,7 +108,7 @@ export function PaymentSheet({
                 Check out your other {moreInBasket === 1 ? "kitchen" : `${moreInBasket} kitchens`}
               </Link>
             ) : (
-              <Link href="/" onClick={onClose} className={buttonClasses({ variant: "ghost", fullWidth: true })}>
+              <Link href="/home" onClick={onClose} className={buttonClasses({ variant: "ghost", fullWidth: true })}>
                 Back to Home
               </Link>
             )}

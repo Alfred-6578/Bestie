@@ -87,6 +87,15 @@
   --color-ink: #2a211b;
   --color-ink-muted: #6b5d52;
 
+  /* Landing page palette (Option A, chosen 2026-12-30). Green only, no cream or orange.
+   * Contrast: white on deep 6.44:1 · ink on core 5.58:1 · ink on mint 13:1 · deep on mint 5.9:1. */
+  --color-bz-ink: #06302a;
+  --color-bz-deep: #006b5d;
+  --color-bz-core: #00b69b;
+  --color-bz-aqua: #23c7b2;
+  --color-bz-mint: #e6f8f4;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+
   /* Radius scale "S" (re-chosen 2026-12-01 for the Warm direction). Use ONLY these tokens.
    * Nested radii stay concentric (inner = outer - padding; small floor when that hits 0).
    *   tag 4 (badges, tags) · media 4 (photos inset inside cards) · button 6 (all text buttons,
@@ -155,3 +164,13 @@ html:has(dialog.sheet[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .sheet[open], .sheet[open]::backdrop { animation: none; }
 }
+
+/* Landing page only. Everything is prefixed so the app is untouched. */
+.landing { font-family: var(--font-dmsans), system-ui, sans-serif; color: var(--color-bz-ink); background: #fff; }
+.landing :where(h1, h2, h3, .font-display) { font-family: var(--font-display); }
+@media (prefers-reduced-motion: reduce) {
+  .landing *, .landing *::before, .landing *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
