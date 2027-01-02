@@ -241,7 +241,9 @@ export function OrdersScreen() {
                         if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
                           const other = t.id === "active" ? "past" : "active";
                           setPicked(other);
-                          document.getElementById(`orders-tab-${other}`)?.focus();
+                          document
+                            .getElementById(`orders-tab-${other}`)
+                            ?.focus();
                         }
                       }}
                       className={`-mb-px flex items-center gap-2 border-b-2 pb-2.5 text-[15px] font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-600 ${
@@ -252,7 +254,7 @@ export function OrdersScreen() {
                     >
                       {t.label}
                       <span
-                        className={`rounded-full px-1.5 text-xs tabular-nums ${selected ? "bg-brand-gradient text-cream-100" : "bg-cream-200 text-ink-muted"}`}
+                        className={`rounded-full px-1.5 text-xs tabular-nums ${selected ? "bg-bz-deep text-white" : "bg-cream-200 text-ink-muted"}`}
                       >
                         {t.count}
                       </span>
@@ -292,8 +294,8 @@ export function OrdersScreen() {
               </div>
             </div>
             <div className="lg:sticky lg:top-20 lg:self-start">
-                <HungryAside />
-              </div>
+              <HungryAside />
+            </div>
           </div>
           {orders.length <= 3 && <HungryAgain />}
         </>

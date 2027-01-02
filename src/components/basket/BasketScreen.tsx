@@ -1,8 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { BadgeCheck, ChevronRight, Minus, Plus, ShoppingBag, Tag, Trash2, X } from "lucide-react";
+import {
+  BadgeCheck,
+  ChevronRight,
+  Minus,
+  Plus,
+  ShoppingBag,
+  Tag,
+  Trash2,
+  X,
+} from "lucide-react";
 import { useArea } from "@/components/area/AreaProvider";
 import { useBudget } from "@/components/budget/BudgetProvider";
 import { DishCard } from "@/components/food/DishCard";
@@ -26,34 +36,75 @@ const initials = (name: string) =>
     .map((w) => w[0].toUpperCase())
     .join("");
 
-export function SummaryRow({ label, value, strong = false, tone }: { label: string; value: ReactNode; strong?: boolean; tone?: "good" }) {
+export function SummaryRow({
+  label,
+  value,
+  strong = false,
+  tone,
+}: {
+  label: string;
+  value: ReactNode;
+  strong?: boolean;
+  tone?: "good";
+}) {
   return (
-    <div className={`flex items-baseline justify-between gap-3 tabular-nums ${strong ? "text-base font-extrabold text-ink" : "text-sm text-ink-muted"}`}>
+    <div
+      className={`flex items-baseline justify-between gap-3 tabular-nums ${strong ? "text-base font-extrabold text-ink" : "text-sm text-ink-muted"}`}
+    >
       <dt>{label}</dt>
-      <dd className={strong ? "" : tone === "good" ? "font-bold text-primary-700" : "font-semibold text-ink"}>{value}</dd>
+      <dd
+        className={
+          strong
+            ? ""
+            : tone === "good"
+              ? "font-bold text-primary-700"
+              : "font-semibold text-ink"
+        }
+      >
+        {value}
+      </dd>
     </div>
   );
 }
 
 /** − qty +, where − becomes a bin at 1. Same teal-free neutral style as the dish sheet. */
-function Stepper({ dish, qty }: { dish: Dish; qty: number }) {
-  const { add, remove } = useBasket();
+function Stepper({
+  lineKey,
+  dish,
+  qty,
+}: {
+  lineKey: string;
+  dish: Dish;
+  qty: number;
+}) {
+  const { bump } = useBasket();
   return (
-    <div role="group" aria-label={`${dish.name} quantity`} className="flex h-8 items-center rounded-button bg-cream-200 text-ink">
+    <div
+      role="group"
+      aria-label={`${dish.name} quantity`}
+      className="flex h-8 items-center rounded-button bg-cream-200 text-ink"
+    >
       <button
         type="button"
-        onClick={() => remove(dish.id)}
+        onClick={() => bump(lineKey, -1)}
         aria-label={qty === 1 ? `Remove ${dish.name}` : `One less ${dish.name}`}
         className="relative flex h-full w-8 items-center justify-center rounded-l-button transition before:absolute before:-inset-y-[6px] before:inset-x-0 before:content-[''] focus-visible:outline-2 focus-visible:outline-primary-600 active:scale-90"
       >
-        {qty === 1 ? <Trash2 aria-hidden className="size-4" /> : <Minus aria-hidden className="size-4" strokeWidth={2.6} />}
+        {qty === 1 ? (
+          <Trash2 aria-hidden className="size-4" />
+        ) : (
+          <Minus aria-hidden className="size-4" strokeWidth={2.6} />
+        )}
       </button>
-      <span aria-live="polite" className="min-w-6 text-center text-sm font-extrabold tabular-nums">
+      <span
+        aria-live="polite"
+        className="min-w-6 text-center text-sm font-extrabold tabular-nums"
+      >
         {qty}
       </span>
       <button
         type="button"
-        onClick={() => add(dish)}
+        onClick={() => bump(lineKey, 1)}
         aria-label={`One more ${dish.name}`}
         className="relative flex h-full w-8 items-center justify-center rounded-r-button transition before:absolute before:-inset-y-[6px] before:inset-x-0 before:content-[''] focus-visible:outline-2 focus-visible:outline-primary-600 active:scale-90"
       >
@@ -63,21 +114,39 @@ function Stepper({ dish, qty }: { dish: Dish; qty: number }) {
   );
 }
 
-function LineRow({ dish, qty }: { dish: Dish; qty: number }) {
+function LineRow({ line }: { line: Group["lines"][number] }) {
+  const { dish, qty, unit, summary, key } = line;
   return (
     <li className="flex gap-3 py-3">
-      <DishThumb imageUrl={dish.imageUrl} category={dish.category} size={64} dimmed={!dish.available} />
+      <DishThumb
+        imageUrl={dish.imageUrl}
+        category={dish.category}
+        size={64}
+        dimmed={!dish.available}
+      />
       <div className="min-w-0 flex-1">
-        <p className="line-clamp-2 text-[14px] leading-snug font-extrabold text-ink">{dish.name}</p>
-        <p className="mt-0.5 text-xs font-medium text-ink-muted tabular-nums">{formatNaira(dish.price)} each</p>
+        <p className="line-clamp-2 text-[14px] leading-snug font-extrabold text-ink">
+          {dish.name}
+        </p>
+        <p className="mt-0.5 text-xs font-medium text-ink-muted tabular-nums">
+          {formatNaira(unit)} each
+        </p>
+        {summary.length > 0 && (
+          <p className="mt-0.5 text-xs leading-snug font-medium text-ink-muted">
+            {summary.join(" · ")}
+          </p>
+        )}
         {!dish.available && (
           <p className="mt-0.5 text-xs font-bold text-warning-700">
-            {dish.vendorOpen ? "Sold out today" : "Closed now"} · remove it to continue
+            {dish.vendorOpen ? "Sold out today" : "Closed now"} · remove it to
+            continue
           </p>
         )}
         <div className="mt-2 flex items-center justify-between gap-3">
-          <Stepper dish={dish} qty={qty} />
-          <span className="text-[15px] font-extrabold text-ink tabular-nums">{formatNaira(dish.price * qty)}</span>
+          <Stepper lineKey={key} dish={dish} qty={qty} />
+          <span className="text-[15px] font-extrabold text-ink tabular-nums">
+            {formatNaira(unit * qty)}
+          </span>
         </div>
       </div>
     </li>
@@ -88,17 +157,26 @@ function KitchenCard({ group }: { group: Group }) {
   const { setFulfilment } = useBasket();
   const now = useNow();
   const canDeliver = group.deliveryFee !== undefined;
-  const minsLeft = group.isOpen && group.closesAt && now !== null ? minutesUntil(group.closesAt, now) : null;
+  const minsLeft =
+    group.isOpen && group.closesAt && now !== null
+      ? minutesUntil(group.closesAt, now)
+      : null;
   const closingSoon = minsLeft !== null && minsLeft > 0 && minsLeft <= 60;
 
   return (
-    <section aria-label={group.name} className="rounded-card bg-white p-3.5 shadow-card md:p-4">
+    <section
+      aria-label={group.name}
+      className="rounded-card bg-white p-3.5 shadow-card md:p-4"
+    >
       <Link
         href={`/vendors/${group.vendorId}`}
         aria-label={`${group.name}: see the menu`}
         className="-m-1.5 flex items-center gap-3 rounded-card p-1.5 transition-colors hover:bg-cream-100 focus-visible:outline-2 focus-visible:outline-primary-600"
       >
-        <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-900 text-sm font-extrabold tracking-wide text-white">
+        <span
+          aria-hidden
+          className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-900 text-sm font-extrabold tracking-wide text-white"
+        >
           {initials(group.name)}
         </span>
         <div className="min-w-0 flex-1">
@@ -106,14 +184,19 @@ function KitchenCard({ group }: { group: Group }) {
             <span className="truncate">{group.name}</span>
             {group.verified && (
               <>
-                <BadgeCheck aria-hidden className="size-4 shrink-0 fill-primary-600 text-white" />
+                <BadgeCheck
+                  aria-hidden
+                  className="size-4 shrink-0 fill-primary-600 text-white"
+                />
                 <span className="sr-only">(verified)</span>
               </>
             )}
           </h2>
           <p className="mt-0.5 text-xs font-medium text-ink-muted">
             {closingSoon ? (
-              <span className="font-bold text-warning-700">Closes in {minsLeft} min</span>
+              <span className="font-bold text-warning-700">
+                Closes in {minsLeft} min
+              </span>
             ) : group.isOpen && group.closesAt ? (
               <>Open till {formatClock(group.closesAt)}</>
             ) : (
@@ -127,14 +210,19 @@ function KitchenCard({ group }: { group: Group }) {
       {!group.isOpen && (
         <p className="mt-3 rounded-control bg-accent-100 px-3 py-2 text-[13px] font-semibold text-ink">
           This kitchen is closed
-          {group.opensAt ? ` until ${formatClock(group.opensAt)}` : ""}. Remove these items to check out, or come back then.
+          {group.opensAt ? ` until ${formatClock(group.opensAt)}` : ""}. Remove
+          these items to check out, or come back then.
         </p>
       )}
 
       {/* Delivery or pickup, per kitchen */}
       <div className="mt-3">
         {canDeliver ? (
-          <div role="group" aria-label={`${group.name}: delivery or pickup`} className="flex rounded-button bg-cream-200 p-0.5 text-[13px] font-bold">
+          <div
+            role="group"
+            aria-label={`${group.name}: delivery or pickup`}
+            className="flex rounded-button bg-cream-200 p-0.5 text-[13px] font-bold"
+          >
             {(["delivery", "pickup"] as const).map((v) => (
               <button
                 key={v}
@@ -142,31 +230,53 @@ function KitchenCard({ group }: { group: Group }) {
                 aria-pressed={group.choice === v}
                 onClick={() => setFulfilment(group.vendorId, v)}
                 className={`h-8 flex-1 rounded-[4px] px-3 transition focus-visible:outline-2 focus-visible:outline-primary-600 ${
-                  group.choice === v ? "bg-white text-ink shadow-card" : "text-ink-muted"
+                  group.choice === v
+                    ? "bg-white text-ink shadow-card"
+                    : "text-ink-muted"
                 }`}
               >
-                {v === "delivery" ? `Delivery${group.etaMinutes ? ` · ${group.etaMinutes} min` : ""}` : "Pickup"}
+                {v === "delivery"
+                  ? `Delivery${group.etaMinutes ? ` · ${group.etaMinutes} min` : ""}`
+                  : "Pickup"}
               </button>
             ))}
           </div>
         ) : (
-          <p className="rounded-button bg-cream-200 px-3 py-2 text-[13px] font-bold text-ink-muted">Pickup only. Collect it from the kitchen.</p>
+          <p className="rounded-button bg-cream-200 px-3 py-2 text-[13px] font-bold text-ink-muted">
+            Pickup only. Collect it from the kitchen.
+          </p>
         )}
       </div>
 
       <ul className="mt-1 divide-y divide-cream-200">
-        {group.lines.map(({ dish, qty }) => (
-          <LineRow key={dish.id} dish={dish} qty={qty} />
+        {group.lines.map((l) => (
+          <LineRow key={l.key} line={l} />
         ))}
       </ul>
 
       {/* This kitchen's own order */}
       <div className="border-t border-cream-200 pt-3">
         <dl className="flex flex-col gap-1.5">
-          <SummaryRow label={`Items (${group.count})`} value={formatNaira(group.itemsTotal)} />
-          <SummaryRow label="Delivery" value={group.choice === "pickup" || group.charge === 0 ? "Free" : formatNaira(group.charge)} />
+          <SummaryRow
+            label={`Items (${group.count})`}
+            value={formatNaira(group.itemsTotal)}
+          />
+          <SummaryRow
+            label="Delivery"
+            value={
+              group.choice === "pickup" || group.charge === 0
+                ? "Free"
+                : formatNaira(group.charge)
+            }
+          />
           <SummaryRow label="Service fee" value={formatNaira(group.service)} />
-          {group.discount > 0 && <SummaryRow label="First-order discount" value={`−${formatNaira(group.discount)}`} tone="good" />}
+          {group.discount > 0 && (
+            <SummaryRow
+              label="First-order discount"
+              value={`−${formatNaira(group.discount)}`}
+              tone="good"
+            />
+          )}
           <div className="my-1 border-t border-cream-200" />
           <SummaryRow label="Total" value={formatNaira(group.total)} strong />
         </dl>
@@ -176,7 +286,10 @@ function KitchenCard({ group }: { group: Group }) {
               Remove unavailable items
             </Button>
           ) : (
-            <Link href={`/checkout?kitchen=${encodeURIComponent(group.vendorId)}`} className={buttonClasses({ size: "lg", fullWidth: true })}>
+            <Link
+              href={`/checkout?kitchen=${encodeURIComponent(group.vendorId)}`}
+              className={buttonClasses({ size: "lg", fullWidth: true })}
+            >
               Checkout · {formatNaira(group.total)}
             </Link>
           )}
@@ -252,7 +365,10 @@ function PromoBox({ groups }: { groups: Group[] }) {
         </Button>
       </div>
       {error && (
-        <p id="promo-error" className="mt-1.5 text-xs font-semibold text-warning-700">
+        <p
+          id="promo-error"
+          className="mt-1.5 text-xs font-semibold text-warning-700"
+        >
           {error}
         </p>
       )}
@@ -264,8 +380,11 @@ function EmptyBasket({ budget }: { budget: number | null }) {
   const { area } = useArea();
   const now = useNow() ?? MOCK_EPOCH;
   const suggestions = useMemo(() => {
-    const open = getDishes(area?.id, now).filter((d) => d.available && d.category !== "drinks");
-    const pool = budget !== null ? open.filter((d) => dishTotal(d) <= budget) : open;
+    const open = getDishes(area?.id, now).filter(
+      (d) => d.available && d.category !== "drinks",
+    );
+    const pool =
+      budget !== null ? open.filter((d) => dishTotal(d) <= budget) : open;
     return pool.sort((a, b) => b.popularity - a.popularity).slice(0, 4);
   }, [area?.id, now, budget]);
 
@@ -274,17 +393,30 @@ function EmptyBasket({ budget }: { budget: number | null }) {
       {/* A card of its own, 75% of the screen height, so the message is the page's main content. */}
       <div className="flex min-h-[75dvh] flex-col items-center justify-center rounded-box bg-white px-6 py-10 text-center shadow-card">
         {/* Calm, not another food picture: the promo and cards already show plenty of food. */}
-        <span aria-hidden className="flex size-28 items-center justify-center rounded-full bg-cream-200 text-ink-muted md:size-32">
+        <span
+          aria-hidden
+          className="flex size-28 items-center justify-center rounded-full bg-cream-200 text-ink-muted md:size-32"
+        >
           <ShoppingBag className="size-12 md:size-14" strokeWidth={1.5} />
         </span>
-        <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-ink md:text-[28px]">Your basket is empty</h1>
-        <p className="mt-1.5 max-w-xs text-[15px] text-balance text-ink-muted">Add a meal and it shows up here.</p>
+        <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-ink md:text-[28px]">
+          Your basket is empty
+        </h1>
+        <p className="mt-1.5 max-w-xs text-[15px] text-balance text-ink-muted">
+          Add a meal and it shows up here.
+        </p>
         <Link href="/home" className={`${buttonClasses({ size: "lg" })} mt-6`}>
           Browse meals
         </Link>
       </div>
       {suggestions.length > 0 && (
-        <Shelf title={budget !== null ? `Fits your ${formatNaira(budget)}` : "Popular right now"}>
+        <Shelf
+          title={
+            budget !== null
+              ? `Fits your ${formatNaira(budget)}`
+              : "Popular right now"
+          }
+        >
           {suggestions.map((d) => (
             <DishCard key={d.id} dish={d} budget={budget ?? undefined} />
           ))}
@@ -295,9 +427,17 @@ function EmptyBasket({ budget }: { budget: number | null }) {
 }
 
 export function BasketScreen() {
-  const { ready, clear } = useBasket();
+  const { ready, clear, removeKitchen } = useBasket();
   const { budget } = useBudget();
-  const { groups, count } = useBasketSummary();
+  const { groups: allGroups, count: allCount } = useBasketSummary();
+  // ?kitchen=<id> (from a kitchen page's "View basket") shows only that kitchen's order.
+  const kitchenId = useSearchParams().get("kitchen");
+  const focus = kitchenId
+    ? allGroups.find((g) => g.vendorId === kitchenId)
+    : undefined;
+  const groups = focus ? [focus] : allGroups;
+  const count = focus ? focus.count : allCount;
+  const otherKitchens = focus ? allGroups.length - 1 : 0;
   const [confirmClear, setConfirmClear] = useState(false);
   const clearTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(clearTimer.current), []);
@@ -314,12 +454,32 @@ export function BasketScreen() {
 
   return (
     <div className="mx-auto max-w-3xl pb-6 md:pb-10 lg:max-w-none">
-      <div className="flex items-end justify-between gap-3">
+      <div className="flex items-start justify-between gap-3">
         <div>
-          <h1 className="text-[22px] font-extrabold tracking-tight text-ink md:text-3xl">Your basket</h1>
+          <h1 className="text-[22px] font-extrabold tracking-tight text-ink md:text-3xl">
+            {focus ? "Your order" : "Your basket"}
+          </h1>
           <p className="mt-0.5 text-sm text-ink-muted">
-            {count} {count === 1 ? "item" : "items"} from {groups.length} {groups.length === 1 ? "kitchen" : "kitchens"}
+            {focus ? (
+              <>
+                {count} {count === 1 ? "item" : "items"}
+              </>
+            ) : (
+              <>
+                {count} {count === 1 ? "item" : "items"} from {groups.length}{" "}
+                {groups.length === 1 ? "kitchen" : "kitchens"}
+              </>
+            )}
           </p>
+          {focus && otherKitchens > 0 && (
+            <Link
+              href="/basket"
+              className="mt-1 inline-block text-sm font-bold text-primary-700 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-primary-600"
+            >
+              {otherKitchens} more{" "}
+              {otherKitchens === 1 ? "kitchen" : "kitchens"} in your basket
+            </Link>
+          )}
         </div>
         <button
           type="button"
@@ -327,20 +487,31 @@ export function BasketScreen() {
             if (confirmClear) {
               clearTimeout(clearTimer.current);
               setConfirmClear(false);
-              clear();
+              if (focus) removeKitchen(focus.vendorId);
+              else clear();
             } else {
               setConfirmClear(true);
-              clearTimer.current = setTimeout(() => setConfirmClear(false), 3000);
+              clearTimer.current = setTimeout(
+                () => setConfirmClear(false),
+                3000,
+              );
             }
           }}
-          className={`shrink-0 rounded-control px-2 py-1.5 text-sm font-bold focus-visible:outline-2 focus-visible:outline-primary-600 ${confirmClear ? "text-warning-700" : "text-ink-muted"}`}
+          className={`-mt-0.5 shrink-0 rounded-control px-2 py-1.5 text-sm font-bold focus-visible:outline-2 focus-visible:outline-primary-600 ${confirmClear ? "text-warning-700" : "text-ink-muted"}`}
         >
-          {confirmClear ? "Tap again to clear" : "Clear basket"}
+          {confirmClear
+            ? "Tap again to clear"
+            : focus
+              ? "Clear this order"
+              : "Clear basket"}
         </button>
       </div>
 
       {groups.length > 1 && (
-        <p className="mt-2 text-sm text-ink-muted">Each kitchen is paid for separately, with its own delivery fee and total. Once you pay one, the others stay here.</p>
+        <p className="mt-2 text-sm text-ink-muted">
+          Each kitchen is paid for separately, with its own delivery fee and
+          total. Once you pay one, the others stay here.
+        </p>
       )}
 
       {/* Phones: promo on top, then the kitchens. lg+: kitchens left, promo + suggestions in a sticky right column. */}

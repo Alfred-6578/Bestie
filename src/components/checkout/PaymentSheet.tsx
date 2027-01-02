@@ -15,7 +15,11 @@ export type PayMethod = "card" | "transfer";
 type Step = "transfer" | "processing" | "success";
 
 /** MOCK bank details. The real virtual account comes from the payment provider per order. */
-const TRANSFER = { bank: "Wema Bank", name: "Bestyy Payments", number: "0123456789" };
+const TRANSFER = {
+  bank: "Wema Bank",
+  name: "Bestyy Payments",
+  number: "0123456789",
+};
 
 /**
  * Payment, all MOCK (no provider yet): card → processing → success; bank transfer → account details →
@@ -30,6 +34,7 @@ export function PaymentSheet({
   groups,
   moreInBasket = 0,
   onPaid,
+  onDismissPaid,
 }: {
   open: boolean;
   onClose: () => void;
@@ -41,10 +46,15 @@ export function PaymentSheet({
   moreInBasket?: number;
   /** Called once, when payment succeeds, with the new order number. */
   onPaid: (orderNo: string) => void;
+  /** Sheet closed (X, backdrop, Esc) after a successful payment, not via one of its buttons. */
+  onDismissPaid?: (orderNo: string) => void;
 }) {
   const [step, setStep] = useState<Step>("processing");
   const [orderNo, setOrderNo] = useState("");
-  const [shown, setShown] = useState<{ groups: Group[]; total: number }>({ groups: [], total: 0 });
+  const [shown, setShown] = useState<{ groups: Group[]; total: number }>({
+    groups: [],
+    total: 0,
+  });
   const [copied, setCopied] = useState(false);
   // Always call the newest onPaid (the timer below outlives the render that started it).
   const onPaidRef = useRef(onPaid);
@@ -80,12 +90,20 @@ export function PaymentSheet({
 
   const dismissible = step !== "processing";
 
-  const title = step === "success" ? "Payment complete" : step === "transfer" ? "Pay by bank transfer" : "Payment";
+  const title =
+    step === "success"
+      ? "Payment complete"
+      : step === "transfer"
+        ? "Pay by bank transfer"
+        : "Payment";
 
   return (
     <BottomSheet
       open={open}
-      onClose={onClose}
+      onClose={() => {
+        onClose();
+        if (step === "success") onDismissPaid?.(orderNo);
+      }}
       title={title}
       dismissible={dismissible}
       footer={
@@ -100,15 +118,28 @@ export function PaymentSheet({
           </div>
         ) : step === "success" ? (
           <div className="flex flex-col gap-2">
-            <Link href={`/orders/${orderNo}`} onClick={onClose} className={buttonClasses({ size: "lg", fullWidth: true })}>
+            <Link
+              href={`/orders/${orderNo}`}
+              onClick={onClose}
+              className={buttonClasses({ size: "lg", fullWidth: true })}
+            >
               Track order
             </Link>
             {moreInBasket > 0 ? (
-              <Link href="/basket" onClick={onClose} className={buttonClasses({ variant: "ghost", fullWidth: true })}>
-                Check out your other {moreInBasket === 1 ? "kitchen" : `${moreInBasket} kitchens`}
+              <Link
+                href="/basket"
+                onClick={onClose}
+                className={buttonClasses({ variant: "ghost", fullWidth: true })}
+              >
+                Check out your other{" "}
+                {moreInBasket === 1 ? "kitchen" : `${moreInBasket} kitchens`}
               </Link>
             ) : (
-              <Link href="/home" onClick={onClose} className={buttonClasses({ variant: "ghost", fullWidth: true })}>
+              <Link
+                href="/home"
+                onClick={onClose}
+                className={buttonClasses({ variant: "ghost", fullWidth: true })}
+              >
                 Back to Home
               </Link>
             )}
@@ -119,21 +150,41 @@ export function PaymentSheet({
       {step !== "transfer" && <DemoNotice className="mb-3" />}
 
       {step === "processing" && (
-        <div className="flex flex-col items-center gap-4 py-10 text-center" role="status" aria-live="polite">
-          <span aria-hidden className="size-12 animate-spin rounded-full border-4 border-cream-200 border-t-primary-600" />
+        <div
+          className="flex flex-col items-center gap-4 py-10 text-center"
+          role="status"
+          aria-live="polite"
+        >
+          <span
+            aria-hidden
+            className="size-12 animate-spin rounded-full border-4 border-cream-200 border-t-primary-600"
+          />
           <div>
-            <p className="text-lg font-extrabold text-ink">{method === "card" ? "Confirming your card payment…" : "Waiting for your transfer…"}</p>
-            <p className="mt-1 text-sm text-ink-muted">Please don&apos;t close this screen.</p>
+            <p className="text-lg font-extrabold text-ink">
+              {method === "card"
+                ? "Confirming your card payment…"
+                : "Waiting for your transfer…"}
+            </p>
+            <p className="mt-1 text-sm text-ink-muted">
+              Please don&apos;t close this screen.
+            </p>
           </div>
         </div>
       )}
 
       {step === "transfer" && (
         <div className="flex flex-col gap-4">
-          <p className="text-sm text-ink-muted">Send exactly this amount to the account below from any bank app. It&apos;s for this order only.</p>
+          <p className="text-sm text-ink-muted">
+            Send exactly this amount to the account below from any bank app.
+            It&apos;s for this order only.
+          </p>
           <div className="rounded-card bg-cream-100 p-4">
-            <p className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">Amount</p>
-            <p className="text-3xl font-extrabold tracking-tight text-ink tabular-nums">{formatNaira(shown.total)}</p>
+            <p className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">
+              Amount
+            </p>
+            <p className="text-3xl font-extrabold tracking-tight text-ink tabular-nums">
+              {formatNaira(shown.total)}
+            </p>
             <dl className="mt-3 flex flex-col gap-1.5 text-sm">
               <div className="flex justify-between gap-3">
                 <dt className="text-ink-muted">Bank</dt>
@@ -150,14 +201,20 @@ export function PaymentSheet({
                   <button
                     type="button"
                     onClick={() => {
-                      navigator.clipboard?.writeText(TRANSFER.number).catch(() => {});
+                      navigator.clipboard
+                        ?.writeText(TRANSFER.number)
+                        .catch(() => {});
                       setCopied(true);
                       setTimeout(() => setCopied(false), 1800);
                     }}
                     aria-label="Copy account number"
                     className="flex size-8 items-center justify-center rounded-control bg-white text-ink-muted shadow-card focus-visible:outline-2 focus-visible:outline-primary-600"
                   >
-                    {copied ? <Check aria-hidden className="size-4 text-primary-600" /> : <Copy aria-hidden className="size-4" />}
+                    {copied ? (
+                      <Check aria-hidden className="size-4 text-primary-600" />
+                    ) : (
+                      <Copy aria-hidden className="size-4" />
+                    )}
                   </button>
                 </dd>
               </div>
@@ -166,32 +223,50 @@ export function PaymentSheet({
               {copied ? "Copied" : ""}
             </span>
           </div>
-          <p className="text-xs text-ink-muted">Demo mode: no real money moves. Tap &ldquo;I&apos;ve sent the money&rdquo; to continue.</p>
+          <p className="text-xs text-ink-muted">
+            Demo mode: no real money moves. Tap &ldquo;I&apos;ve sent the
+            money&rdquo; to continue.
+          </p>
         </div>
       )}
 
       {step === "success" && (
         <div className="flex flex-col items-center gap-5 pt-4 pb-2 text-center">
-          <span aria-hidden className="flex size-16 items-center justify-center rounded-full bg-brand-gradient text-cream-100">
+          <span
+            aria-hidden
+            className="flex size-16 items-center justify-center rounded-full bg-bz-deep text-white"
+          >
             <Check className="size-9" strokeWidth={3} />
           </span>
           <div>
-            <h3 className="text-[22px] font-extrabold tracking-tight text-ink">Order placed</h3>
+            <h3 className="text-[22px] font-extrabold tracking-tight text-ink">
+              Order placed
+            </h3>
             <p className="mt-1 text-sm text-ink-muted">
               {orderNo} · {formatNaira(shown.total)} paid
             </p>
           </div>
           <ul className="w-full divide-y divide-cream-200 rounded-card border border-cream-200 text-left">
             {shown.groups.map((g) => (
-              <li key={g.vendorId} className="flex items-start justify-between gap-3 p-3">
+              <li
+                key={g.vendorId}
+                className="flex items-start justify-between gap-3 p-3"
+              >
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-extrabold text-ink">{g.name}</p>
+                  <p className="truncate text-sm font-extrabold text-ink">
+                    {g.name}
+                  </p>
                   <p className="text-xs text-ink-muted">
-                    {g.lines.reduce((n, l) => n + l.qty, 0)} {g.lines.reduce((n, l) => n + l.qty, 0) === 1 ? "item" : "items"}
+                    {g.lines.reduce((n, l) => n + l.qty, 0)}{" "}
+                    {g.lines.reduce((n, l) => n + l.qty, 0) === 1
+                      ? "item"
+                      : "items"}
                   </p>
                 </div>
                 <p className="shrink-0 text-right text-xs font-bold text-ink">
-                  {g.choice === "delivery" ? `Delivery in about ${g.etaMinutes ?? 30} min` : "Ready for pickup soon"}
+                  {g.choice === "delivery"
+                    ? `Delivery in about ${g.etaMinutes ?? 30} min`
+                    : "Ready for pickup soon"}
                 </p>
               </li>
             ))}

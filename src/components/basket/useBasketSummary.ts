@@ -18,7 +18,13 @@ export type Group = {
   etaMinutes?: number;
   deliveryFee?: number;
   areaName?: string;
-  lines: { dish: Dish; qty: number }[];
+  lines: {
+    key: string;
+    dish: Dish;
+    qty: number;
+    /** Live price + chosen extras, per portion. */ unit: number;
+    summary: string[];
+  }[];
   choice: Fulfilment;
   /** This kitchen's delivery charge (0 for pickup). */
   charge: number;
@@ -44,8 +50,14 @@ export function useBasketSummary() {
   const { area } = useArea();
   const now = useNow() ?? MOCK_EPOCH;
 
-  const liveDishes = useMemo(() => new Map(getDishes(area?.id, now).map((d) => [d.id, d])), [area?.id, now]);
-  const vendors = useMemo(() => new Map(getVendors(area?.id).map((v) => [v.id, v])), [area?.id]);
+  const liveDishes = useMemo(
+    () => new Map(getDishes(area?.id, now).map((d) => [d.id, d])),
+    [area?.id, now],
+  );
+  const vendors = useMemo(
+    () => new Map(getVendors(area?.id).map((v) => [v.id, v])),
+    [area?.id],
+  );
 
   const groups = useMemo<Group[]>(() => {
     const byVendor = new Map<string, Group>();
@@ -55,7 +67,10 @@ export function useBasketSummary() {
       let g = byVendor.get(dish.vendorId);
       if (!g) {
         const feeKnown = v ? v.deliveryFee : dish.deliveryFee;
-        const choice: Fulfilment = feeKnown === undefined ? "pickup" : (fulfilment[dish.vendorId] ?? "delivery");
+        const choice: Fulfilment =
+          feeKnown === undefined
+            ? "pickup"
+            : (fulfilment[dish.vendorId] ?? "delivery");
         g = {
           vendorId: dish.vendorId,
           name: v?.name ?? dish.vendorName,
@@ -79,14 +94,20 @@ export function useBasketSummary() {
         };
         byVendor.set(dish.vendorId, g);
       }
-      g.lines.push({ dish, qty: l.qty });
+      g.lines.push({
+        key: l.key,
+        dish,
+        qty: l.qty,
+        unit: dish.price + l.extra,
+        summary: l.summary,
+      });
     }
     const list = [...byVendor.values()];
     // The first-order promo applies to ONE order: the first kitchen (in basket order) that meets its minimum.
     let promoGiven = false;
     for (const g of list) {
       g.count = g.lines.reduce((n, l) => n + l.qty, 0);
-      g.itemsTotal = g.lines.reduce((n, l) => n + l.qty * l.dish.price, 0);
+      g.itemsTotal = g.lines.reduce((n, l) => n + l.qty * l.unit, 0);
       const off = promoGiven ? 0 : promoDiscount(promo, g.itemsTotal);
       if (off > 0) promoGiven = true;
       g.discount = off;

@@ -2,7 +2,9 @@
 
 import { useCallback, useMemo } from "react";
 import type { Query, Quick } from "./chatEngine";
+import type { Listing } from "./mock/listings";
 import type { Dish } from "./types";
+import type { Vertical } from "./verticals";
 import { useStoredState } from "./useStoredState";
 
 /**
@@ -15,6 +17,10 @@ export type StoredMsg = {
   role: "user" | "bestie";
   text?: string;
   options?: Dish[];
+  /** Shop, Stay and Watch results. */
+  listings?: Listing[];
+  /** The budget the listing results were measured against. */
+  budget?: number;
   quick?: Quick[];
   confirm?: { vendorId: string };
   /** When the message was sent (ms). Old option cards show "Prices from …"; confirm cards find their order by it. */
@@ -29,6 +35,8 @@ export type Chat = {
   updatedAt: number;
   /** The budget in force when the chat was last saved. */
   budget: number | null;
+  /** Which part of Bestyy this chat was about (missing = Eat). */
+  vertical?: Vertical;
   messages: StoredMsg[];
   /** The engine's memory of the conversation, so follow-ups still work after reopening. */
   last?: Query;
@@ -60,7 +68,9 @@ export function useChats() {
   const chats = useMemo<Chat[]>(() => {
     try {
       const parsed = JSON.parse(raw ?? "[]");
-      return Array.isArray(parsed) ? (parsed as Chat[]).sort((a, b) => b.updatedAt - a.updatedAt) : [];
+      return Array.isArray(parsed)
+        ? (parsed as Chat[]).sort((a, b) => b.updatedAt - a.updatedAt)
+        : [];
     } catch {
       return [];
     }
@@ -72,7 +82,12 @@ export function useChats() {
       let next = change(readAll());
       if (next.length > MAX_CHATS) {
         // Keep pinned chats; drop the oldest others.
-        const keep = [...next].sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.updatedAt - a.updatedAt).slice(0, MAX_CHATS);
+        const keep = [...next]
+          .sort(
+            (a, b) =>
+              Number(b.pinned) - Number(a.pinned) || b.updatedAt - a.updatedAt,
+          )
+          .slice(0, MAX_CHATS);
         next = next.filter((c) => keep.includes(c));
       }
       setRaw(JSON.stringify(next));
@@ -81,12 +96,34 @@ export function useChats() {
   );
 
   const upsert = useCallback(
-    (chat: Chat) => write((all) => (all.some((c) => c.id === chat.id) ? all.map((c) => (c.id === chat.id ? chat : c)) : [chat, ...all])),
+    (chat: Chat) =>
+      write((all) =>
+        all.some((c) => c.id === chat.id)
+          ? all.map((c) => (c.id === chat.id ? chat : c))
+          : [chat, ...all],
+      ),
     [write],
   );
-  const rename = useCallback((id: string, title: string) => write((all) => all.map((c) => (c.id === id ? { ...c, title: title.trim() || c.title } : c))), [write]);
-  const togglePin = useCallback((id: string) => write((all) => all.map((c) => (c.id === id ? { ...c, pinned: !c.pinned } : c))), [write]);
-  const remove = useCallback((id: string) => write((all) => all.filter((c) => c.id !== id)), [write]);
+  const rename = useCallback(
+    (id: string, title: string) =>
+      write((all) =>
+        all.map((c) =>
+          c.id === id ? { ...c, title: title.trim() || c.title } : c,
+        ),
+      ),
+    [write],
+  );
+  const togglePin = useCallback(
+    (id: string) =>
+      write((all) =>
+        all.map((c) => (c.id === id ? { ...c, pinned: !c.pinned } : c)),
+      ),
+    [write],
+  );
+  const remove = useCallback(
+    (id: string) => write((all) => all.filter((c) => c.id !== id)),
+    [write],
+  );
 
   return { chats, upsert, rename, togglePin, remove };
 }

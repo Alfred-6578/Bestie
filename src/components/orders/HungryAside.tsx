@@ -30,14 +30,22 @@ function Row({ dish }: { dish: Dish }) {
         >
           {dish.name}
         </button>
-        <p className="mt-0.5 truncate text-xs text-ink-muted">{dish.vendorName}</p>
-        <p className="mt-0.5 text-sm font-extrabold text-ink tabular-nums">{formatNaira(dish.price)}</p>
+        <p className="mt-0.5 truncate text-xs text-ink-muted">
+          {dish.vendorName}
+        </p>
+        <p className="mt-0.5 text-sm font-extrabold text-ink tabular-nums">
+          {formatNaira(dish.price)}
+        </p>
       </div>
       <button
         type="button"
         onClick={() => add(dish)}
-        aria-label={qty ? `Add another ${dish.name} (${qty} in basket)` : `Add ${dish.name} to basket`}
-        className="relative z-10 flex size-[34px] shrink-0 items-center justify-center rounded-full bg-brand-gradient text-sm font-extrabold text-cream-100 tabular-nums transition before:absolute before:-inset-[5px] before:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 active:scale-90"
+        aria-label={
+          qty
+            ? `Add another ${dish.name} (${qty} in basket)`
+            : `Add ${dish.name} to basket`
+        }
+        className="relative z-10 flex size-[34px] shrink-0 items-center justify-center rounded-full bg-bz-deep text-sm font-extrabold text-white tabular-nums transition before:absolute before:-inset-[5px] before:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 active:scale-90"
       >
         {qty ? qty : <Plus aria-hidden className="size-5" strokeWidth={2.6} />}
       </button>
@@ -46,7 +54,13 @@ function Row({ dish }: { dish: Dish }) {
 }
 
 /** Large screens: a right-column list of compact meal rows ("Hungry again?" on Orders). Put it in a sticky wrapper. */
-export function HungryAside({ title = "Hungry again?", excludeInBasket = false }: { title?: string; excludeInBasket?: boolean }) {
+export function HungryAside({
+  title = "Hungry again?",
+  excludeInBasket = false,
+}: {
+  title?: string;
+  excludeInBasket?: boolean;
+}) {
   const { area } = useArea();
   const { budget } = useBudget();
   const now = useNow() ?? MOCK_EPOCH;
@@ -54,17 +68,30 @@ export function HungryAside({ title = "Hungry again?", excludeInBasket = false }
   const { lines } = useBasket();
   const inBasket = useMemo(() => new Set(lines.map((l) => l.dish.id)), [lines]);
   const dishes = useMemo(() => {
-    const open = getDishes(area?.id, now).filter((d) => d.available && d.category !== "drinks" && !(excludeInBasket && inBasket.has(d.id)));
-    const pool = budget !== null ? open.filter((d) => dishTotal(d) <= budget) : open;
+    const open = getDishes(area?.id, now).filter(
+      (d) =>
+        d.available &&
+        d.category !== "drinks" &&
+        !(excludeInBasket && inBasket.has(d.id)),
+    );
+    const pool =
+      budget !== null ? open.filter((d) => dishTotal(d) <= budget) : open;
     return pool.sort((a, b) => b.popularity - a.popularity).slice(0, 4);
   }, [area?.id, now, budget, excludeInBasket, inBasket]);
   if (dishes.length === 0) return null;
   return (
     <aside aria-labelledby="hungry-aside" className="hidden lg:block">
-      <h2 id="hungry-aside" className="text-[19px] font-extrabold tracking-[-0.01em] text-ink">
+      <h2
+        id="hungry-aside"
+        className="text-[19px] font-extrabold tracking-[-0.01em] text-ink"
+      >
         {title}
       </h2>
-      <p className="mt-0.5 text-[12.5px] font-semibold text-ink-muted">{budget !== null ? `Meals that fit your ${formatNaira(budget)}` : "Popular right now"}</p>
+      <p className="mt-0.5 text-[12.5px] font-semibold text-ink-muted">
+        {budget !== null
+          ? `Meals that fit your ${formatNaira(budget)}`
+          : "Popular right now"}
+      </p>
       <ul className="mt-3 flex flex-col gap-3">
         {dishes.map((d) => (
           <Row key={d.id} dish={d} />

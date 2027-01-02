@@ -22,7 +22,7 @@ export default function AboutPage() {
       <ol className="flex flex-col gap-2">
         {STEPS.map((s, i) => (
           <li key={s.title} className="flex gap-3 rounded-card bg-white p-3.5 shadow-card">
-            <span aria-hidden className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-gradient text-sm font-extrabold text-cream-100">
+            <span aria-hidden className="flex size-7 shrink-0 items-center justify-center rounded-full bg-bz-deep text-sm font-extrabold text-white">
               {i + 1}
             </span>
             <div>
