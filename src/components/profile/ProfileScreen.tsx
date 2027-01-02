@@ -70,20 +70,40 @@ export function ProfileScreen() {
   const [note, setNote] = useStoredState("bestie.riderNote", "");
 
   if (!signedIn) {
+    const perks = [
+      { icon: ReceiptText, title: "Follow every order", text: "See your rider and what's cooking, live." },
+      { icon: MapPin, title: "Keep your address", text: "Set it once, skip the typing at checkout." },
+      { icon: MessageCircle, title: "Pick up your chats", text: "Your Ask Bestyy conversations stay with you." },
+    ];
     return (
-      <div className="mx-auto flex min-h-[60dvh] max-w-3xl flex-col items-center justify-center rounded-box bg-white px-6 py-10 text-center shadow-card">
-        <span aria-hidden className="flex size-24 items-center justify-center rounded-full bg-cream-200 text-ink-muted md:size-28">
-          <UserRound className="size-10 md:size-12" strokeWidth={1.5} />
-        </span>
-        <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-ink">Sign in to Bestyy</h1>
-        <p className="mt-1.5 max-w-xs text-[15px] text-balance text-ink-muted">
-          Follow your orders, keep your delivery address and check out faster. You only need your phone number.
-        </p>
-        <div className="mt-6">
+      <div className="flex flex-col gap-4 lg:gap-6">
+        <section className="flex flex-col items-center gap-5 rounded-box bg-white p-6 text-center shadow-card md:p-8 lg:flex-row lg:gap-6 lg:px-10 lg:py-9 lg:text-left">
+          <span aria-hidden className="flex size-20 shrink-0 items-center justify-center rounded-full bg-accent-100 text-bz-deep lg:size-24">
+            <UserRound className="size-9 lg:size-11" strokeWidth={1.5} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink lg:text-4xl">Sign in to Bestyy</h1>
+            <p className="mx-auto mt-2 max-w-sm text-[15px] text-balance text-ink-muted lg:mx-0 lg:max-w-none">
+              All you need is your phone number. No password to remember.
+            </p>
+          </div>
           <Button size="lg" onClick={() => openSignIn()}>
             Sign in
           </Button>
-        </div>
+        </section>
+        <ul className="grid gap-4 md:grid-cols-3 lg:gap-6">
+          {perks.map(({ icon: Icon, title, text }) => (
+            <li key={title} className="flex items-center gap-4 rounded-card bg-white p-5 shadow-card md:flex-col md:items-start md:gap-4 lg:p-7">
+              <span aria-hidden className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent-100 text-bz-deep">
+                <Icon className="size-6" />
+              </span>
+              <span>
+                <span className="block text-base font-extrabold text-ink">{title}</span>
+                <span className="mt-1 block text-sm text-ink-muted">{text}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     );
   }
@@ -94,13 +114,13 @@ export function ProfileScreen() {
 
   return (
     <div className="mx-auto max-w-3xl pb-6 md:pb-10 lg:max-w-none">
-      <h1 className="text-[22px] font-extrabold tracking-tight text-ink md:text-3xl">{first ? `Hi, ${first}` : "Your profile"}</h1>
+      <h1 className="font-display text-[26px] font-extrabold tracking-tight text-ink md:text-3xl">{first ? `Hi, ${first}` : "Your profile"}</h1>
 
       <div className="mt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-8">
         <div className="flex flex-col gap-4">
           <Card title="Account">
             <div className="flex items-center gap-3">
-              <span aria-hidden className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary-900 text-xl font-extrabold text-white">
+              <span aria-hidden className="flex size-14 shrink-0 items-center justify-center rounded-full bg-bz-deep text-xl font-extrabold text-white">
                 {initial ?? <UserRound className="size-6" />}
               </span>
               <div className="min-w-0">
@@ -157,7 +177,7 @@ export function ProfileScreen() {
           <section aria-label="Shortcuts" className="rounded-card bg-white p-2 shadow-card">
             <ul className="flex flex-col">
               <LinkRow href="/orders" icon={ReceiptText} label="Your orders" detail={inProgress > 0 ? `${inProgress} in progress` : orders.length ? `${orders.length} past` : "None yet"} />
-              <LinkRow href="/chat" icon={MessageCircle} label="Bestyy chats" detail={chats.length ? `${chats.length} saved` : "Ask for food by budget"} />
+              <LinkRow href="/chat" icon={MessageCircle} label="Bestyy chats" detail={chats.length ? `${chats.length} saved` : "Ask for food, stays, movies"} />
               <LinkRow href="/basket" icon={ShoppingBag} label="Basket" detail={count ? `${count} ${count === 1 ? "item" : "items"}` : "Empty"} />
             </ul>
           </section>

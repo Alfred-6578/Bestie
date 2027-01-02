@@ -4,9 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Check, Copy } from "lucide-react";
 
-/** MOCK promo code and terms until the business decides the real offer. */
-const PROMO_CODE = "BESTYY500";
-const PROMO_TERMS = "Min. order ₦1,500"; // "first meal" already implies new customers
+import { PROMO_CODE, PROMO_TERMS } from "@/lib/promo";
 
 /**
  * First-order offer inside the desktop sidebar (wide screens only; the icon rail is too narrow).
@@ -28,21 +26,34 @@ export function SidebarPromo() {
   }
 
   return (
-    <section aria-label="First order offer" className="hidden rounded-card bg-accent-100 p-4 lg:block">
-      <p className="text-[15px] leading-snug font-extrabold text-balance text-ink">₦500 off your first meal</p>
-      <p className="mt-1 text-xs font-medium text-balance text-ink-muted">{PROMO_TERMS}</p>
+    <section
+      aria-label="First order offer"
+      className="hidden rounded-xl bg-accent-100 p-4 lg:block"
+    >
+      <p className="text-[15px] leading-snug font-extrabold text-balance text-ink">
+        ₦500 off your first meal
+      </p>
+      <p className="mt-1 text-xs font-medium text-balance text-ink-muted">
+        {PROMO_TERMS}
+      </p>
 
       <div className="mt-3 flex items-center gap-2 text-xs font-medium text-accent-800">
         Use code
         <button
           type="button"
           onClick={copyCode}
-          aria-label={copied ? `Code ${PROMO_CODE} copied` : `Copy code ${PROMO_CODE}`}
+          aria-label={
+            copied ? `Code ${PROMO_CODE} copied` : `Copy code ${PROMO_CODE}`
+          }
           className="inline-flex items-center gap-1.5 rounded-tag border border-dashed border-accent-500 bg-white/70 px-2 py-1 font-extrabold tracking-[0.04em] text-ink transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 active:scale-[0.97]"
         >
           {PROMO_CODE}
           {copied ? (
-            <Check aria-hidden className="size-3.5 text-success-700" strokeWidth={2.6} />
+            <Check
+              aria-hidden
+              className="size-3.5 text-success-700"
+              strokeWidth={2.6}
+            />
           ) : (
             <Copy aria-hidden className="size-3.5 text-accent-800" />
           )}
@@ -67,7 +78,7 @@ export function SidebarPromo() {
 
       <Link
         href="/browse"
-        className="mt-4 flex h-10 w-full items-center justify-center gap-1.5 rounded-button bg-accent-500 px-4 text-sm font-extrabold text-cream-100 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 active:scale-[0.98]"
+        className="mt-4 flex h-10 w-full items-center justify-center gap-1.5 rounded-button bg-bz-deep px-4 text-sm font-extrabold text-white transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 active:scale-[0.98]"
       >
         Order now
         <ArrowRight aria-hidden className="size-4" />

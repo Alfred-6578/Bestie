@@ -23,10 +23,16 @@ export function TopNav() {
         <button
           type="button"
           onClick={openPicker}
-          aria-label={area ? `Delivering to ${area.name}. Change area` : "Choose your area"}
+          aria-label={
+            area
+              ? `Delivering to ${area.name}. Change area`
+              : "Choose your area"
+          }
           className="min-w-0 shrink-0 rounded-control px-2 py-1 text-left focus-visible:outline-2 focus-visible:outline-primary-600"
         >
-          <span className="block text-[11px] font-semibold text-ink-muted">Deliver to</span>
+          <span className="block text-[11px] font-semibold text-ink-muted">
+            Deliver to
+          </span>
           <span className="flex max-w-56 items-center gap-1 text-sm font-extrabold text-ink">
             <span className="truncate">{area?.name ?? "Choose your area"}</span>
             <ChevronDown aria-hidden className="size-4 shrink-0" />
@@ -48,7 +54,11 @@ export function TopNav() {
             <UserRound aria-hidden className="size-5" />
           </Link>
         ) : (
-          <button type="button" onClick={() => openSignIn()} className={`${buttonClasses()} h-11 shrink-0 bg-none! bg-primary-400 px-5`}>
+          <button
+            type="button"
+            onClick={() => openSignIn()}
+            className={`${buttonClasses()} h-11 shrink-0 px-5`}
+          >
             Sign in
           </button>
         )}

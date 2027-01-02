@@ -10,6 +10,15 @@ Running log of agreed UI decisions. Update this when a decision changes.
 - Fulfillment: **delivery** (partner delivery, fee shown up front) plus pickup as an option.
 - Fully responsive: mobile-first, with a proper desktop layout (not just a centred phone column).
 
+## Art direction: FULLY GREEN (current, chosen 2026-12-31; supersedes Warm below)
+
+The app matches the landing page. No cream, no orange, no gradients.
+- **Colours:** deep green `bz-deep #006b5d` for buttons (white text 6.4:1), `bz-ink #06302a` for text, `bz-aqua #23c7b2` for badges and highlights (ink text on it), mint surfaces. Tokens were remapped in globals.css so old names still work: `cream-100 #f3fbf8` (page), `cream-200 #ddf2ec` (borders, tiles), `ink`, `ink-muted #44625c` (5.1:1 or better on every surface), and the `accent-*` scale is now aqua/green (accent-500 aqua, accent-800 deep green). Shadows are green-tinted.
+- **Type:** headings use Bricolage Grotesque (`font-display`); body stays Plus Jakarta Sans (it has the naira sign).
+- **Buttons:** flat deep green, press scale only, hover never changes the fill.
+- **Status:** steps 1 to 3 done (buttons and headings, hero, colours). Step 4 (section rhythm on home) and restyling other pages' headings are still to do. Illustrations in `components/illustrations/palette.ts` still use warm food colours on purpose.
+- The Warm notes below are kept as history; where they say orange or cream, read the colours above.
+
 ## Art direction: WARM (current, chosen 2026-12-01)
 Inspired by a food-app reference the user shared (layout and feel only, no third-party branding). Replaces "Ledger" and "Ledger hybrid" below, which are kept only as history. **Where anything below conflicts with this section, this section wins.**
 

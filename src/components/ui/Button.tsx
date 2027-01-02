@@ -5,18 +5,17 @@ type Size = "md" | "lg";
 
 const base =
   "inline-flex items-center justify-center gap-2 rounded-button font-bold transition " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bz-deep " +
   "disabled:pointer-events-none active:scale-[0.98]";
 
 const variants: Record<Variant, string> = {
-  // Logo-turquoise gradient (primary-300 to 500, see bg-brand-gradient) with soft white (cream-100) bold text, by user choice (~2:1, below WCAG; primary-600 is the passing fallback); pressed primary-500. No hover colour change.
+  // Same green as the landing page: flat deep green (bz-deep) with white bold text (6.4:1), pressed bz-ink. No gradient, no hover colour change.
   primary:
-    "bg-brand-gradient text-cream-100 active:bg-none active:bg-primary-500 " +
-    "disabled:bg-none disabled:bg-neutral-200 disabled:text-neutral-600",
+    "bg-bz-deep text-white active:bg-bz-ink disabled:bg-neutral-200 disabled:text-neutral-600",
   secondary:
-    "border border-primary-600 bg-white text-primary-600 " +
+    "border-2 border-bz-deep bg-white text-bz-deep " +
     "disabled:border-neutral-200 disabled:text-neutral-600",
-  ghost: "text-primary-600 disabled:text-neutral-600",
+  ghost: "text-bz-deep disabled:text-neutral-600",
 };
 
 const sizes: Record<Size, string> = {
@@ -30,7 +29,9 @@ export function buttonClasses({
   size = "md",
   fullWidth = false,
 }: { variant?: Variant; size?: Size; fullWidth?: boolean } = {}): string {
-  return [base, variants[variant], sizes[size], fullWidth ? "w-full" : ""].join(" ");
+  return [base, variants[variant], sizes[size], fullWidth ? "w-full" : ""].join(
+    " ",
+  );
 }
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {

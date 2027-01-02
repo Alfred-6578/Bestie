@@ -17,7 +17,11 @@ export function chatOrdered(chat: Chat, orders: Order[]): number {
   for (const m of chat.messages) {
     if (!m.confirm) continue;
     for (const o of orders) {
-      if (o.vendorId === m.confirm.vendorId && o.placedAt >= m.at && !counted.has(o.id)) {
+      if (
+        o.vendorId === m.confirm.vendorId &&
+        o.placedAt >= m.at &&
+        !counted.has(o.id)
+      ) {
         counted.add(o.id);
         total += o.total;
       }
@@ -58,11 +62,15 @@ function Row({
   onTogglePin: () => void;
   onDelete: () => void;
 }) {
-  const [mode, setMode] = useState<"idle" | "menu" | "rename" | "delete">("idle");
+  const [mode, setMode] = useState<"idle" | "menu" | "rename" | "delete">(
+    "idle",
+  );
   const [draft, setDraft] = useState(chat.title);
 
   return (
-    <li className={`rounded-card ${active ? "bg-primary-alpha-10" : "bg-white"} shadow-card`}>
+    <li
+      className={`rounded-card ${active ? "bg-primary-alpha-10" : "bg-white"} shadow-card`}
+    >
       {mode === "rename" ? (
         <form
           className="flex gap-2 p-2.5"
@@ -97,12 +105,29 @@ function Row({
             className="min-w-0 flex-1 rounded-card px-3.5 py-3 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-600"
           >
             <span className="flex items-center gap-1.5">
-              {chat.pinned && <Pin aria-label="Pinned" className="size-3.5 shrink-0 fill-ink-muted text-ink-muted" />}
-              <span className="truncate text-[15px] font-extrabold text-ink">{chat.title}</span>
+              {chat.pinned && (
+                <Pin
+                  aria-label="Pinned"
+                  className="size-3.5 shrink-0 fill-ink-muted text-ink-muted"
+                />
+              )}
+              <span className="truncate text-[15px] font-extrabold text-ink">
+                {chat.title}
+              </span>
             </span>
             <span className="mt-0.5 block truncate text-xs text-ink-muted">
-              {chat.budget !== null && <span className="tabular-nums">{formatNaira(chat.budget)} · </span>}
-              {ordered > 0 ? <span className="font-bold text-primary-700">✓ Ordered {formatNaira(ordered)}</span> : "No order"}
+              {chat.budget !== null && (
+                <span className="tabular-nums">
+                  {formatNaira(chat.budget)} ·{" "}
+                </span>
+              )}
+              {ordered > 0 ? (
+                <span className="font-bold text-primary-700">
+                  ✓ Ordered {formatNaira(ordered)}
+                </span>
+              ) : (
+                "No order"
+              )}
               {` · ${placedLabel(chat.updatedAt, now)}`}
             </span>
           </button>
@@ -128,7 +153,11 @@ function Row({
             }}
             className="flex h-9 flex-1 items-center justify-center gap-1.5 rounded-control text-ink hover:bg-cream-200 focus-visible:outline-2 focus-visible:outline-primary-600"
           >
-            {chat.pinned ? <PinOff aria-hidden className="size-4" /> : <Pin aria-hidden className="size-4" />}
+            {chat.pinned ? (
+              <PinOff aria-hidden className="size-4" />
+            ) : (
+              <Pin aria-hidden className="size-4" />
+            )}
             {chat.pinned ? "Unpin" : "Pin"}
           </button>
           <button
@@ -153,11 +182,20 @@ function Row({
 
       {mode === "delete" && (
         <div className="flex items-center gap-2 border-t border-cream-200 p-2.5">
-          <p className="min-w-0 flex-1 text-[13px] font-semibold text-ink">Delete this chat?</p>
-          <Button variant="secondary" className="h-9 px-3 text-[13px]" onClick={() => setMode("idle")}>
+          <p className="min-w-0 flex-1 text-[13px] font-semibold text-ink">
+            Delete this chat?
+          </p>
+          <Button
+            variant="secondary"
+            className="h-9 px-3 text-[13px]"
+            onClick={() => setMode("idle")}
+          >
             Keep
           </Button>
-          <Button className="h-9 bg-warning-700 px-3 text-[13px] active:bg-warning-700" onClick={onDelete}>
+          <Button
+            className="h-9 bg-warning-700 px-3 text-[13px] active:bg-warning-700"
+            onClick={onDelete}
+          >
             Delete
           </Button>
         </div>
@@ -169,27 +207,52 @@ function Row({
 type ListProps = Omit<Props, "open" | "onClose" | "onNew">;
 
 /** The chats list itself: search + Pinned · This week · Earlier. */
-export function ChatsList({ chats, activeId, now, onOpen, onRename, onTogglePin, onDelete }: ListProps) {
+export function ChatsList({
+  chats,
+  activeId,
+  now,
+  onOpen,
+  onRename,
+  onTogglePin,
+  onDelete,
+}: ListProps) {
   const { orders } = useOrders();
   const [query, setQuery] = useState("");
 
   const q = query.trim().toLowerCase();
   const matches = q
-    ? chats.filter((c) => c.title.toLowerCase().includes(q) || c.messages.some((m) => m.role === "user" && m.text?.toLowerCase().includes(q)))
+    ? chats.filter(
+        (c) =>
+          c.title.toLowerCase().includes(q) ||
+          c.messages.some(
+            (m) => m.role === "user" && m.text?.toLowerCase().includes(q),
+          ),
+      )
     : chats;
   const pinned = matches.filter((c) => c.pinned);
   const rest = matches.filter((c) => !c.pinned);
   const sections = [
     { id: "pinned", label: "Pinned", items: pinned },
-    { id: "week", label: "This week", items: rest.filter((c) => now - c.updatedAt < WEEK) },
-    { id: "earlier", label: "Earlier", items: rest.filter((c) => now - c.updatedAt >= WEEK) },
+    {
+      id: "week",
+      label: "This week",
+      items: rest.filter((c) => now - c.updatedAt < WEEK),
+    },
+    {
+      id: "earlier",
+      label: "Earlier",
+      items: rest.filter((c) => now - c.updatedAt >= WEEK),
+    },
   ].filter((s) => s.items.length > 0);
 
   return (
     <div className="flex flex-col gap-4">
       <label className="relative block">
         <span className="sr-only">Search chats</span>
-        <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3 size-4.5 -translate-y-1/2 text-ink-muted" />
+        <Search
+          aria-hidden
+          className="pointer-events-none absolute top-1/2 left-3 size-4.5 -translate-y-1/2 text-ink-muted"
+        />
         <input
           type="search"
           value={query}
@@ -200,13 +263,19 @@ export function ChatsList({ chats, activeId, now, onOpen, onRename, onTogglePin,
       </label>
 
       {chats.length === 0 ? (
-        <p className="py-6 text-center text-sm text-ink-muted">No chats yet. Ask Bestyy for food and it&apos;s saved here.</p>
+        <p className="py-6 text-center text-sm text-ink-muted">
+          No chats yet. Ask Bestyy for food and it&apos;s saved here.
+        </p>
       ) : sections.length === 0 ? (
-        <p className="py-6 text-center text-sm text-ink-muted">No chats match &ldquo;{query.trim()}&rdquo;.</p>
+        <p className="py-6 text-center text-sm text-ink-muted">
+          No chats match &ldquo;{query.trim()}&rdquo;.
+        </p>
       ) : (
         sections.map((s) => (
           <section key={s.id} aria-label={s.label}>
-            <h3 className="mb-2 text-xs font-extrabold tracking-[0.04em] text-ink-muted uppercase">{s.label}</h3>
+            <h3 className="mb-2 text-xs font-extrabold tracking-[0.04em] text-ink-muted uppercase">
+              {s.label}
+            </h3>
             <ul className="flex flex-col gap-2">
               {s.items.map((c) => (
                 <Row

@@ -11,7 +11,7 @@ import { VendorCard } from "@/components/food/VendorCard";
 import { BudgetHero } from "@/components/home/BudgetHero";
 import { CATEGORY_ICONS } from "@/components/illustrations/CategoryIcons";
 import { EmptyPlate } from "@/components/illustrations/EmptyPlate";
-import { CategoryCircles } from "@/components/home/CategoryCircles";
+import { CategoryCircles, FOOD_ITEMS } from "@/components/home/CategoryCircles";
 import { PromoBanner } from "@/components/home/PromoBanner";
 import { BudgetMeter } from "@/components/ui/BudgetMeter";
 import { Button } from "@/components/ui/Button";
@@ -99,14 +99,14 @@ export function StyleguideDemo() {
         <Section title="Budget hero + promo" note="Tap the selected amount again to clear it and see the faded placeholder.">
           <div className="grid gap-4 lg:grid-cols-3">
             <div className="lg:col-span-2">
-              <BudgetHero budget={budget} onBudgetChange={setBudget} />
+              <BudgetHero vertical="eat" onVerticalChange={() => {}} budget={budget} onBudgetChange={setBudget} />
             </div>
             <PromoBanner />
           </div>
         </Section>
 
         <Section title="Category cut-outs">
-          <CategoryCircles value={category} onChange={setCategory} />
+          <CategoryCircles items={FOOD_ITEMS} value={category} onChange={(c) => setCategory(c as DishCategory | null)} />
         </Section>
 
         <Section title="Dish cards" note={`Against a ${formatNaira(b)} budget, delivery included. The + adds to the basket and becomes a − qty + stepper. First card shows the row's one Bestseller badge; the last uses the no-photo fallback. Includes over-budget, pickup-only and sold-out.`}>

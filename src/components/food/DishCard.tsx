@@ -1,9 +1,9 @@
 "use client";
 
-import { Minus, Plus, Star } from "lucide-react";
+import { Plus, Star } from "lucide-react";
 import { useBasket } from "@/components/basket/BasketProvider";
 import { Badge } from "@/components/ui/Tag";
-import { formatDistance, formatNaira } from "@/lib/format";
+import { formatNaira } from "@/lib/format";
 import { dishTotal } from "@/lib/pricing";
 import type { Dish } from "@/lib/types";
 import { useDishDetails } from "./DishDetails";
@@ -15,31 +15,46 @@ type DishCardProps = {
   budget?: number;
   /** Shows the "Bestseller" badge. The shelf decides: at most one per row (see bestsellerId). */
   bestseller?: boolean;
+  /** True on the kitchen's own page: only there can you add to the basket. Elsewhere a tap opens the kitchen. */
+  inKitchen?: boolean;
+  /** On a kitchen's page the kitchen name on every card is redundant: hide it on desktop. */
+  hideKitchen?: boolean;
 };
-
-/** Grows a small control's tap target to ≥44px without changing how it looks. */
-const HIT = "relative before:absolute before:-inset-y-[5px] before:inset-x-0 before:content-['']";
 
 /**
  * Warm dish card: white card (8px corners, scale "S") with soft shadow, photo inset 8px
  * (4px corners), badge + balance on the photo. Text: name, vendor, ★ · distance · time,
- * then price with the delivery fee under it, and quick-add that becomes a − qty + stepper.
+ * then the price, and (on a kitchen's own page) a + that opens the options sheet.
  */
-export function DishCard({ dish, budget, bestseller = false }: DishCardProps) {
-  const { add, remove, qtyOf } = useBasket();
+export function DishCard({
+  dish,
+  budget,
+  bestseller = false,
+  hideKitchen = false,
+}: DishCardProps) {
+  const { qtyOf } = useBasket();
   const { openDish } = useDishDetails();
   const soldOut = !dish.available;
   const pickupOnly = dish.deliveryFee === undefined;
   const balance = budget !== undefined ? budget - dishTotal(dish) : undefined;
-  const where = dish.distanceKm !== undefined ? formatDistance(dish.distanceKm) : dish.areaName;
-  const when = pickupOnly ? "Pickup" : dish.etaMinutes ? `${dish.etaMinutes} min` : null;
-  const delivery = pickupOnly ? "Pickup only" : dish.deliveryFee === 0 ? "Free delivery" : `+${formatNaira(dish.deliveryFee!)} delivery`;
+  const when = pickupOnly
+    ? "Pickup"
+    : dish.etaMinutes
+      ? `${dish.etaMinutes} min`
+      : null;
   const qty = qtyOf(dish.id);
 
   return (
-    <article className={`flex h-full flex-col relative rounded-card bg-white p-2 pb-3 shadow-card transition-shadow hover:shadow-float cursor-pointer ${soldOut ? "opacity-70" : ""}`}>
-      <div className="relative aspect-[10/9] overflow-hidden rounded-media md:aspect-[4/3]">
-        <DishThumb imageUrl={dish.imageUrl} category={dish.category} fill dimmed={soldOut} />
+    <article
+      className={`relative flex h-full cursor-pointer flex-col ${soldOut ? "opacity-70" : ""}`}
+    >
+      <div className="relative aspect-[4/3] overflow-hidden rounded-box">
+        <DishThumb
+          imageUrl={dish.imageUrl}
+          category={dish.category}
+          fill
+          dimmed={soldOut}
+        />
         {bestseller && !soldOut && (
           <span className="absolute top-2 left-2">
             <Badge variant="solid">Bestseller</Badge>
@@ -53,84 +68,73 @@ export function DishCard({ dish, budget, bestseller = false }: DishCardProps) {
           balance !== undefined && (
             <span
               title="Price + delivery, compared with your budget"
-              className={`absolute bottom-2 left-2 rounded-tag bg-white px-1.5 py-0.5 text-[11px] font-extrabold tabular-nums md:text-[11.5px] ${
-                balance < 0 ? "text-warning-700" : "text-primary-700"
+              className={`absolute bottom-2 left-2 rounded-md px-2 py-1 text-xs font-extrabold tabular-nums ${
+                balance < 0
+                  ? "bg-white text-warning-700"
+                  : "bg-bz-aqua text-bz-ink"
               }`}
             >
-              {balance < 0 ? `⚠ ${formatNaira(-balance)} over` : `${formatNaira(balance)} left`}
+              {balance < 0
+                ? `⚠ ${formatNaira(-balance)} over`
+                : `${formatNaira(balance)} left`}
             </span>
           )
         )}
-      </div>
-
-      <div className="flex flex-1 flex-col px-1 pt-2 md:pt-2.5">
-        <h3 className="text-[13.5px] leading-snug font-extrabold text-ink md:text-[14.5px]">
-          {/* One real button, stretched over the whole card (the ::after), opens the details sheet.
-              The + / stepper sit above it (z-10) and keep working on their own. */}
+        {!soldOut && (
           <button
             type="button"
             onClick={() => openDish(dish)}
             aria-haspopup="dialog"
-            className="line-clamp-2 block rounded-tag text-left after:absolute after:inset-0 after:rounded-card after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-primary-600"
+            aria-label={
+              qty > 0
+                ? `${dish.name}: ${qty} in basket. Choose options`
+                : `Choose options for ${dish.name}`
+            }
+            className="absolute right-2 bottom-2 z-10 flex h-9 min-w-9 items-center justify-center gap-1 rounded-full bg-white px-2 text-bz-deep shadow-card transition before:absolute before:-inset-[5px] before:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 active:scale-90"
+          >
+            {qty > 0 && (
+              <span className="text-sm font-extrabold tabular-nums">{qty}</span>
+            )}
+            <Plus aria-hidden className="size-5" strokeWidth={2.6} />
+          </button>
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col pt-2">
+        <h3 className="text-sm leading-snug font-bold text-ink md:text-[15px]">
+          {/* One real button, stretched over the whole card (the ::after), opens the details sheet.
+              The + sits above it (z-10) and keeps working on its own. */}
+          <button
+            type="button"
+            onClick={() => openDish(dish)}
+            aria-haspopup="dialog"
+            className="line-clamp-2 block rounded-tag text-left after:absolute after:inset-0 after:rounded-box after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-primary-600"
           >
             {dish.name}
           </button>
         </h3>
-        <p className="mt-0.5 truncate text-[11.5px] font-medium text-ink-muted md:text-xs">{dish.vendorName}</p>
-        <p className="mt-1 flex min-w-0 items-center gap-1 text-[11.5px] font-bold whitespace-nowrap text-ink md:text-xs">
-          <Star aria-hidden className="size-3 shrink-0 fill-accent-500 text-accent-500 md:size-3.5" />
-          <span>
+        <p className="mt-0.5 flex min-w-0 items-center gap-1 text-xs font-medium whitespace-nowrap text-ink-muted md:text-[13px]">
+          <span
+            className={`shrink-0 font-bold tabular-nums ${soldOut ? "line-through" : "text-ink"}`}
+          >
+            {formatNaira(dish.price)}
+          </span>
+          <span aria-hidden>·</span>
+          <Star
+            aria-hidden
+            className="size-3 shrink-0 fill-accent-500 text-accent-500"
+          />
+          <span className="font-bold text-ink">
             {dish.rating.toFixed(1)}
             <span className="sr-only"> stars</span>
           </span>
-          <span className="truncate font-medium text-ink-muted">
-            · {where}
-            {when && ` · ${when}`}
-          </span>
+          {when && <span className="truncate">· {when}</span>}
         </p>
-
-        <div className="mt-auto flex items-end justify-between gap-1 pt-2">
-          <div className="min-w-0">
-            <span className={`block text-base leading-tight font-extrabold tabular-nums md:text-[17px] ${soldOut ? "text-ink-muted line-through" : "text-ink"}`}>
-              {formatNaira(dish.price)}
-            </span>
-            <span className="block truncate text-[11px] font-medium text-ink-muted md:text-[11.5px]">{delivery}</span>
-          </div>
-
-          {!soldOut &&
-            (qty === 0 ? (
-              <button
-                type="button"
-                onClick={() => add(dish)}
-                aria-label={`Add ${dish.name} to basket`}
-                className={`relative z-10 flex size-[34px] shrink-0 items-center justify-center rounded-full bg-brand-gradient text-cream-100 transition before:absolute before:-inset-[5px] before:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 active:scale-90`}
-              >
-                <Plus aria-hidden className="size-5" strokeWidth={2.6} />
-              </button>
-            ) : (
-              <div role="group" aria-label={`${dish.name} in basket`} className="relative z-10 flex h-[34px] shrink-0 items-center rounded-full bg-brand-gradient text-cream-100">
-                <button
-                  type="button"
-                  onClick={() => remove(dish.id)}
-                  aria-label={qty === 1 ? `Remove ${dish.name}` : `One less ${dish.name}`}
-                  className={`${HIT} flex h-full w-6 items-center justify-center rounded-l-full transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 active:scale-90`}
-                >
-                  <Minus aria-hidden className="size-4" strokeWidth={2.6} />
-                </button>
-                <span aria-live="polite" className="min-w-4 text-center text-sm font-extrabold tabular-nums">
-                  {qty}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => add(dish)}
-                  aria-label={`One more ${dish.name}`}
-                  className={`${HIT} flex h-full w-6 items-center justify-center rounded-r-full transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 active:scale-90`}
-                >
-                  <Plus aria-hidden className="size-4" strokeWidth={2.6} />
-                </button>
-              </div>
-            ))}
-        </div>
+        <p
+          className={`mt-0.5 truncate text-xs font-medium text-ink-muted md:text-[13px] ${hideKitchen ? "lg:hidden" : ""}`}
+        >
+          {dish.vendorName}
+        </p>
       </div>
     </article>
   );
@@ -139,11 +143,10 @@ export function DishCard({ dish, budget, bestseller = false }: DishCardProps) {
 /** Loading placeholder with the same footprint as DishCard. */
 export function DishCardSkeleton() {
   return (
-    <div aria-hidden className="flex flex-col gap-2 rounded-card bg-white p-2 pb-3 shadow-card">
-      <div className="aspect-[10/9] animate-pulse rounded-media bg-cream-200 md:aspect-[4/3]" />
-      <div className="mx-1 h-4 w-4/5 animate-pulse rounded-tag bg-cream-200" />
-      <div className="mx-1 h-3 w-3/5 animate-pulse rounded-tag bg-cream-200" />
-      <div className="mx-1 h-5 w-16 animate-pulse rounded-tag bg-cream-200" />
+    <div aria-hidden className="flex flex-col gap-2">
+      <div className="aspect-[4/3] animate-pulse rounded-box bg-cream-200" />
+      <div className="h-4 w-4/5 animate-pulse rounded-tag bg-cream-200" />
+      <div className="h-3 w-3/5 animate-pulse rounded-tag bg-cream-200" />
     </div>
   );
 }

@@ -29,8 +29,14 @@ export function Shelf({
     <section className="flex flex-col gap-3">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <h2 className="text-[19px] font-extrabold tracking-[-0.01em] text-ink">{title}</h2>
-          {subtitle && <p className="mt-0.5 text-[12.5px] font-semibold text-ink-muted">{subtitle}</p>}
+          <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-ink md:text-[28px]">
+            {title}
+          </h2>
+          {subtitle && (
+            <p className="mt-0.5 text-[12.5px] font-semibold text-ink-muted">
+              {subtitle}
+            </p>
+          )}
         </div>
         {viewAllHref && children.length > 0 && (
           <Link
@@ -43,7 +49,9 @@ export function Shelf({
       </div>
 
       {children.length === 0 ? (
-        <p className="rounded-card bg-white p-4 text-sm text-ink-muted shadow-card">{empty}</p>
+        <p className="rounded-card bg-white p-4 text-sm text-ink-muted shadow-card">
+          {empty}
+        </p>
       ) : (
         // `relative` makes the scroller the containing block for absolutely positioned
         // descendants (e.g. sr-only text), so they're clipped instead of widening the page.
@@ -56,7 +64,7 @@ export function Shelf({
           {children.map((child, i) => (
             <li
               key={i}
-              className={`shrink-0 snap-start md:w-auto ${itemWidth === "vendor" ? "w-[250px]" : "w-[178px]"} ${desktopRowClass(i, columns)}`}
+              className={`shrink-0 snap-start md:w-auto ${itemWidth === "vendor" ? "w-[300px]" : "w-[178px]"} ${desktopRowClass(i, columns)}`}
             >
               {child}
             </li>
